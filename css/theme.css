@@ -206,8 +206,33 @@ body.red-page main :is(input, textarea)::placeholder { color: rgba(255, 255, 255
 .ct-page .fld .err { color: var(--red-hot); }
 .ct-page .fld.bad :is(input, select, textarea) { border-bottom-color: var(--red-hot); }
 .ct-page .fld input:-webkit-autofill, .ct-page .fld textarea:-webkit-autofill { -webkit-text-fill-color: var(--paper); caret-color: var(--paper); }
-.ct-page .ct-state { border-left-color: var(--red-hot); background: rgba(200, 30, 21, .06); }
-.ct-page .ct-state b { color: var(--paper); }
+/* D243: status messages restyled (Kamil: the pink box with a red left bar was the older style). A hairline panel with a square
+   status mark, square corners like the rest of the site; sending runs a thin red bar along the bottom (transform only).
+   Sent: a filled red mark with a tick. Failed: the whole frame turns signal red with a ! mark. Was a pink tint + left bar. */
+.ct-page .ct-state { position: relative; overflow: hidden; border: 1px solid rgba(var(--pap-rgb), .18); border-left: 1px solid rgba(var(--pap-rgb), .18); background: rgba(var(--pap-rgb), .03); padding: var(--s4) var(--s5); color: var(--mute-pap); }
+.ct-page .ct-state.show { display: grid; grid-template-columns: 28px 1fr; gap: var(--s4); align-items: start; }
+.ct-page .ct-state b { color: var(--paper); margin-bottom: 4px; }
+.ct-page .ct-state .mk { width: 28px; height: 28px; display: grid; place-items: center; border: 1.5px solid var(--red-hot); margin-top: 2px; }
+.ct-page .ct-state .mk svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.ct-page #st-sending .mk::before { content: ""; width: 8px; height: 8px; background: var(--red-hot); animation: ctPulse 1s var(--e) infinite alternate; }
+.ct-page #st-sending .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red-hot); transform-origin: 0 50%; animation: ctRun 1.6s var(--e) infinite; }
+.ct-page #st-ok { border-color: rgba(var(--pap-rgb), .3); }
+.ct-page #st-ok .mk { background: var(--red-hot); color: #fff; }
+.ct-page #st-err { border-color: var(--red-hot); background: rgba(200, 30, 21, .05); }
+.ct-page #st-err .mk { color: var(--red-hot); }
+.ct-page #st-err b { color: var(--red-hot); }
+@keyframes ctRun { 0% { transform: translateX(-100%) scaleX(.4); } 100% { transform: translateX(100%) scaleX(.4); } }
+@keyframes ctPulse { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-page #st-sending .bar, .ct-page #st-sending .mk::before { animation: none; } .ct-page #st-sending .bar { transform: none; opacity: .5; } }
+/* D243: email typo hint ("Did you mean ...?"), the fix is a one-click text button */
+.ct-page .fld .hint { font-size: var(--text-sm); color: var(--mute-pap); }
+.ct-page .fld .hint[hidden] { display: none; }
+.ct-page .fld .hint button { background: none; border: 0; padding: 0; font: inherit; color: var(--paper); border-bottom: 1px solid var(--red-hot); cursor: pointer; overflow-wrap: anywhere; }
+.ct-page .fld .hint button:hover { color: var(--red-hot); }
+/* D243: note under Send, pointing to LinkedIn and email */
+.ct-page .ct-alt { margin-top: calc(var(--s3) * -1); font-size: var(--text-sm); line-height: 1.55; color: var(--mute-pap); max-width: 52ch; }
+.ct-page .ct-alt a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--red-hot); overflow-wrap: anywhere; }
+.ct-page .ct-alt a:hover { color: var(--red-hot); }
 /* 5 home preview card: new image change. A wipe uncovers the new picture behind a red hairline (transform and opacity only);
    replaces the old scan bar, which the crop-mark rule squeezed into a 14 px red smear on the card's left edge. */
 .panel6 .img { animation: none; }

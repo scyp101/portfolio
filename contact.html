@@ -26,18 +26,20 @@
         <div><dt>Response time</dt><dd>Within 24 hours, usually much faster</dd></div>
         <div><dt>Prefer LinkedIn?</dt><dd><a class="li-link" href="https://www.linkedin.com/in/kamil-siddiqui-me/" rel="noopener">Message me on LinkedIn<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a></dd></div>
       </dl>
-      <form class="ct-form rise" id="form" action="https://formsubmit.co/ajax/kamil_siddiqui2002@hotmail.com" method="POST" novalidate>
+      <form class="ct-form rise" id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <div class="fld"><label for="f-name">Name*</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err">Please enter your name</span></div>
-        <div class="fld"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" required><span class="err">Please enter a valid email address</span></div>
+        <div class="fld"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" required><span class="err">Please enter a valid email address</span><span class="hint" id="email-hint" aria-live="polite" hidden></span></div>
+        <div class="fld"><label for="f-alt">Another way to reach you (optional)</label><input id="f-alt" name="other_contact" autocomplete="url" placeholder="LinkedIn profile or website"></div>
         <div class="fld"><label for="f-topic">Topic*</label>
           <select id="f-topic" name="topic" required><option value="">Select a topic</option><option>Work together on a design project</option><option>Analysis or simulation work</option><option>Research collaboration</option><option>Graduate admissions</option><option>Something else</option></select>
           <span class="err">Please pick a topic</span></div>
         <div class="fld"><label for="f-msg">Message*</label><textarea id="f-msg" name="message" placeholder="What would you like to work on together? A few sentences help." required></textarea><span class="err">Please write a short message</span></div>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true"><input type="hidden" name="_subject" value="New message from your portfolio site"><input type="hidden" name="_template" value="table"><input type="hidden" name="_url" value="https://scyp101.github.io/portfolio/contact.html"><input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="access_key" value="e4f9a36e-e66d-411c-8476-f76b7cda5be6"><input type="hidden" name="from_name" value="Portfolio site"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         <div id="submit-slot"></div>
-        <div class="ct-state" id="st-sending" role="status"><b>Sending</b>Your message is on its way.</div>
-        <div class="ct-state" id="st-ok" role="status"><b>Sent</b>Thank you. Your message is on its way.</div>
-        <div class="ct-state" id="st-err" role="alert"><b>That did not go through</b>Something failed on the way. Try again in a minute, or reach me on LinkedIn.</div>
+        <p class="ct-alt">Prefer another way? Message me on <a href="https://www.linkedin.com/in/kamil-siddiqui-me/" rel="noopener">LinkedIn</a> or email me directly at <a href="mailto:kamil_siddiqui2002@hotmail.com">kamil_siddiqui2002@hotmail.com</a>.</p>
+        <div class="ct-state" id="st-sending" role="status"><i class="mk" aria-hidden="true"></i><div><b>Sending</b>Your message is on its way. Please keep this page open.</div><i class="bar" aria-hidden="true"></i></div>
+        <div class="ct-state" id="st-ok" role="status"><i class="mk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><div><b>Sent</b>Thank you. Your message has been delivered, and I will reply by email.</div></div>
+        <div class="ct-state" id="st-err" role="alert"><i class="mk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.5v5.5M8 11.5v1"/></svg></i><div><b>That did not go through</b>Your message was not sent and is still in the form. Press Send to try again, or reach me on LinkedIn.</div></div>
       </form>
     </div>
   </div>

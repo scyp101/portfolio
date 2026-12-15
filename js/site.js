@@ -438,20 +438,37 @@
     const tk = () => { const d = new Date(); $('#clock12').textContent = c12.format(d) + ' PKT'; $('#clock24').textContent = c24.format(d) + ' · UTC+5 · ' + cd.format(d); }; tk(); setInterval(tk, 1000);
     const sb = pill('Send message', '#', 'int', 'dark'); const btn = document.createElement('button'); btn.type = 'submit'; btn.className = sb.className; btn.innerHTML = sb.innerHTML; $('#submit-slot').append(btn);
     const form = $('#form'), show = (id) => ['st-sending', 'st-ok', 'st-err'].forEach((s) => $('#' + s).classList.toggle('show', s === id));
+    /* D243: Kamil, a mistyped email leaves no way to reply. Suggest the common address host when the typed one is one or two
+       letters off it (hotmial.com, gmail.con); one click fixes it. University and other hosts are left alone. */
+    const em = $('#f-email'), hint = $('#email-hint'), hosts = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.com', 'msn.com', 'yahoo.com', 'yahoo.co.uk', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com'];
+    const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+        i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99); return d[a.length][b.length]; };
+    const guess = () => { const v = em.value.trim(), at = v.lastIndexOf('@'); hint.hidden = true; if (at < 1) return;
+      const host = v.slice(at + 1).toLowerCase(); if (host.length < 5 || hosts.includes(host)) return;
+      let best = null, bd = 3; for (const h of hosts) { const d = dist(host, h); if (d < bd) { bd = d; best = h; } }
+      if (!best) return; const fix = v.slice(0, at + 1) + best;
+      hint.innerHTML = ''; hint.append('Did you mean '); const b = document.createElement('button'); b.type = 'button'; b.textContent = fix;
+      b.addEventListener('click', () => { em.value = fix; hint.hidden = true; em.focus(); }); hint.append(b, '?'); hint.hidden = false; };
+    em.addEventListener('blur', guess); em.addEventListener('input', () => { if (!hint.hidden) guess(); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); let ok = true;
-      form.querySelectorAll('.fld').forEach((f) => { const i = f.querySelector('input, select, textarea'); const bad = !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); f.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
-      if (!ok) return;
-      /* D241c: Kamil "i want it to be instant or near instant". FormSubmit takes up to ~50 s to answer, so the visitor sees "Sent"
-         at once and the request finishes in the background (keepalive: it carries on even if the tab is closed). If FormSubmit
-         reports a failure while the page is open, the visitor's text is put back and the error shows, so they can resend. */
+      form.querySelectorAll('.fld').forEach((f) => { const i = f.querySelector('input, select, textarea'); const bad = (i.required && !i.value.trim()) || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); f.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
+      if (!ok || form.dataset.busy) return;
+      /* D242: form service Web3Forms (FormSubmit took 40 to 50 s per message). D241d: Kamil "i want it to be real so if incase the sent fail, it appears as so and the person can resend the form" (D241c's
+         instant "Sent" reverted). "Sent" shows only after the form service confirms; on failure the visitor's text stays in the form.
+         The button is locked while sending (a second click sent a duplicate); a note after 5 s; gives up after 90 s. */
       const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim();
-      fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : ''));
-      const keep = [...form.elements].filter((x) => x.name && !x.name.startsWith('_')).map((x) => [x, x.value]);
-      form.reset(); show('st-ok');
-      fetch(form.action, { method: 'POST', body: new URLSearchParams(fd), headers: { Accept: 'application/json' }, keepalive: true })
-        .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || (String(j.success) === 'false' && !/activat|confirm/i.test(j.message || ''))) throw new Error(r.status); })
-        .catch(() => { keep.forEach(([x, v]) => { if (!x.value) x.value = v; }); show('st-err'); });
+      fd.set('subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : ''));
+      const sendBtn = form.querySelector('button[type=submit]'), stS = $('#st-sending > div'), stHtml = stS.innerHTML; /* D243: only the text swaps; the mark and bar stay */
+      form.dataset.busy = '1'; sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true'); show('st-sending');
+      const slow = setTimeout(() => { stS.innerHTML = '<b>Still sending</b>This can take up to a minute. Please keep this page open.'; }, 5000);
+      const ctl = new AbortController(), cut = setTimeout(() => ctl.abort(), 90000);
+      try { const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctl.signal });   /* D242: Web3Forms wants FormData (form-encoded from fetch gets a 301) */
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.success === true) { form.reset(); show('st-ok'); } else throw new Error(r.status); }
+      catch { show('st-err'); }
+      finally { clearTimeout(slow); clearTimeout(cut); stS.innerHTML = stHtml; delete form.dataset.busy; sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy'); }
     });
   }
 

@@ -2,15 +2,18 @@
 
 All notable changes to this site. Versions follow semantic versioning: major for a redesign or a change of structure, minor for new pages, projects or sections, patch for fixes and wording.
 
-## 1.3.3 (2026-12-15)
-
-### Changed
-- Contact form confirms at once: "Sent" shows as soon as the message is submitted and the message finishes sending in the background, even if the page is closed. If the form service reports a failure while the page is open, the visitor's text is put back with an error so they can send it again.
-
 ## 1.3.2 (2026-12-15)
 
-### Fixed
-- Contact form: the send button locks while a message is sending, so a second click no longer sends it twice; after 5 seconds the form says it can take up to a minute; it gives up after 90 seconds with the usual error message.
+### Changed
+- The contact form runs on Web3Forms: a message is sent in a few seconds (FormSubmit took 40 to 50 seconds) and arrives by email.
+- "Sent" appears only once the form service confirms the message was delivered. While it sends, the button is locked so a second click cannot send it twice, a bar shows it is working, and after 5 seconds a note asks the visitor to keep the page open; the form gives up after 90 seconds.
+- If sending fails, the visitor's text stays in the form with an error, so they can press Send again.
+- The sending, sent and failed messages are redrawn as a framed panel with a mark for each state.
+
+### Added
+- Email typo check: a common address host misspelled by a letter or two (hotmial.com, gmail.con) gets a "Did you mean ...?" with a one-click fix.
+- An optional "Another way to reach you" field (LinkedIn profile or website), so a reply is still possible if the email is wrong.
+- A note under the Send button pointing to LinkedIn and email.
 
 ## 1.3.1 (2026-12-15)
 
