@@ -441,17 +441,17 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); let ok = true;
       form.querySelectorAll('.fld').forEach((f) => { const i = f.querySelector('input, select, textarea'); const bad = !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); f.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
-      if (!ok || form.dataset.busy) return; show('st-sending');
-      /* D241b: FormSubmit can take 40 s or more to answer. Lock the button (a second click sent a duplicate), say so after 5 s,
-         give up after 90 s with the normal error message. */
-      const sendBtn = form.querySelector('button[type=submit]'), stS = $('#st-sending'), stHtml = stS.innerHTML; form.dataset.busy = '1'; sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true');
-      const slow = setTimeout(() => { stS.innerHTML = '<b>Still sending</b>This can take up to a minute. Please keep this page open.'; }, 5000);
-      const ctl = new AbortController(), cut = setTimeout(() => ctl.abort(), 90000);
-      const done = () => { clearTimeout(slow); clearTimeout(cut); stS.innerHTML = stHtml; delete form.dataset.busy; sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy'); };
-      /* D241: FormSubmit (was Formspree, whose filter held every message as spam). Sent as a plain form body; FormSubmit answers JSON with
-         success "true"/"false". Before the address is confirmed it still keeps the message and sends it after confirmation. */
-      try { const r = await fetch(form.action, { method: 'POST', body: (() => { const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim(); fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : '')); return new URLSearchParams(fd); })(), headers: { Accept: 'application/json' }, signal: ctl.signal });
-        const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') { form.reset(); show('st-ok'); } else if (r.ok && /activat|confirm/i.test(j.message || '')) { form.reset(); show('st-ok'); } else throw new Error(r.status); } catch { show('st-err'); } finally { done(); }
+      if (!ok) return;
+      /* D241c: Kamil "i want it to be instant or near instant". FormSubmit takes up to ~50 s to answer, so the visitor sees "Sent"
+         at once and the request finishes in the background (keepalive: it carries on even if the tab is closed). If FormSubmit
+         reports a failure while the page is open, the visitor's text is put back and the error shows, so they can resend. */
+      const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim();
+      fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : ''));
+      const keep = [...form.elements].filter((x) => x.name && !x.name.startsWith('_')).map((x) => [x, x.value]);
+      form.reset(); show('st-ok');
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(fd), headers: { Accept: 'application/json' }, keepalive: true })
+        .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || (String(j.success) === 'false' && !/activat|confirm/i.test(j.message || ''))) throw new Error(r.status); })
+        .catch(() => { keep.forEach(([x, v]) => { if (!x.value) x.value = v; }); show('st-err'); });
     });
   }
 
