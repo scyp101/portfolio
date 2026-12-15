@@ -2,6 +2,11 @@
 
 All notable changes to this site. Versions follow semantic versioning: major for a redesign or a change of structure, minor for new pages, projects or sections, patch for fixes and wording.
 
+## 1.3.2 (2026-12-15)
+
+### Fixed
+- Contact form: the send button locks while a message is sending, so a second click no longer sends it twice; after 5 seconds the form says it can take up to a minute; it gives up after 90 seconds with the usual error message.
+
 ## 1.3.1 (2026-12-15)
 
 ### Fixed

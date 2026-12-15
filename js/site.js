@@ -441,11 +441,17 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); let ok = true;
       form.querySelectorAll('.fld').forEach((f) => { const i = f.querySelector('input, select, textarea'); const bad = !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); f.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
-      if (!ok) return; show('st-sending');
+      if (!ok || form.dataset.busy) return; show('st-sending');
+      /* D241b: FormSubmit can take 40 s or more to answer. Lock the button (a second click sent a duplicate), say so after 5 s,
+         give up after 90 s with the normal error message. */
+      const sendBtn = form.querySelector('button[type=submit]'), stS = $('#st-sending'), stHtml = stS.innerHTML; form.dataset.busy = '1'; sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true');
+      const slow = setTimeout(() => { stS.innerHTML = '<b>Still sending</b>This can take up to a minute. Please keep this page open.'; }, 5000);
+      const ctl = new AbortController(), cut = setTimeout(() => ctl.abort(), 90000);
+      const done = () => { clearTimeout(slow); clearTimeout(cut); stS.innerHTML = stHtml; delete form.dataset.busy; sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy'); };
       /* D241: FormSubmit (was Formspree, whose filter held every message as spam). Sent as a plain form body; FormSubmit answers JSON with
          success "true"/"false". Before the address is confirmed it still keeps the message and sends it after confirmation. */
-      try { const r = await fetch(form.action, { method: 'POST', body: (() => { const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim(); fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : '')); return new URLSearchParams(fd); })(), headers: { Accept: 'application/json' } });
-        const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') { form.reset(); show('st-ok'); } else if (r.ok && /activat|confirm/i.test(j.message || '')) { form.reset(); show('st-ok'); } else throw new Error(r.status); } catch { show('st-err'); }
+      try { const r = await fetch(form.action, { method: 'POST', body: (() => { const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim(); fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : '')); return new URLSearchParams(fd); })(), headers: { Accept: 'application/json' }, signal: ctl.signal });
+        const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') { form.reset(); show('st-ok'); } else if (r.ok && /activat|confirm/i.test(j.message || '')) { form.reset(); show('st-ok'); } else throw new Error(r.status); } catch { show('st-err'); } finally { done(); }
     });
   }
 
