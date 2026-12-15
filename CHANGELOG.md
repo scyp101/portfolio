@@ -2,6 +2,33 @@
 
 All notable changes to this site. Versions follow semantic versioning: major for a redesign or a change of structure, minor for new pages, projects or sections, patch for fixes and wording.
 
+## 1.3.0 (2026-12-15)
+
+### Added
+- Dark mode, in the same design as light.
+- Charts, tables and drawings for the project pages, redrawn as vectors in the site style, so their text matches the site, stays sharp at any zoom and follows light and dark mode. Slots waiting for a render show "Image to come".
+- Solar PV cooling: the simulation step reordered so each COMSOL study sits beside the pipe layout it led to, with the report's case letters in the captions; one results figure for both pipe layouts (cell temperature and pumping power against water inlet velocity, one colour per bend count) and a chart of the cell temperature spread as panels are added in series, rebuilt from the report's appendix tables.
+- Pipe Bending: a drawing of both pipe sections on the rig, and the rig with its parts named.
+- Click any figure to see it larger.
+- Autonomous Overnight Builds, a project of its own in Personal projects, now at 23 builds. The site now has 27 projects in 5 groups.
+- Engineering background: topographic stress lines, different on every page, kept clear of text and pictures.
+
+### Changed
+- Project figures sit under the process step they belong to; single figures in neighbouring steps sit side by side; covers and figures show whole instead of cropped; captions are centred.
+- Axle cover shows the three axle types side by side, with close-ups of the hub, the dropper bracket and the tube end in place of the repeated single axles; Mug cover shows the four models, with more views below.
+- Render backgrounds redone for the axles and the Arduino enclosure.
+- One see-through header on every page, with a red dot before the current page.
+- Contact uses the same page style and header as the rest of the site; its clock and heading are in the same red.
+- Red buttons glow on hover and keyboard focus; outlined buttons turn red; form fields draw a red line on focus.
+- Previous and next project buttons move the way they point on hover.
+- Timeline: both mechanical design engineer roles first.
+- Footer links and the LinkedIn link have 44 px tap targets.
+
+### Fixed
+- The large display words no longer lose their last letter on tablets and phones.
+- On phones, the header no longer runs past the screen edge on About and Contact.
+- The PID cover chart shows its full time axis.
+
 ## 1.2.1 (2026-11-24)
 
 ### Fixed

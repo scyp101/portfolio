@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-label="Results table: duty, LMTD, U and area">
+<style>@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap');</style>
+<line x1="110" y1="354.84" x2="953.8" y2="354.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="953.8" y1="354.84" x2="1242.3" y2="354.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="1242.3" y1="354.84" x2="1490" y2="354.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="110" y1="433.84" x2="953.8" y2="433.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="433.84" x2="1242.3" y2="433.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="433.84" x2="1490" y2="433.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="511.84" x2="953.8" y2="511.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="511.84" x2="1242.3" y2="511.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="511.84" x2="1490" y2="511.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="589.84" x2="953.8" y2="589.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="589.84" x2="1242.3" y2="589.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="589.84" x2="1490" y2="589.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="667.84" x2="953.8" y2="667.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="667.84" x2="1242.3" y2="667.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="667.84" x2="1490" y2="667.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="745.84" x2="953.8" y2="745.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="745.84" x2="1242.3" y2="745.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="745.84" x2="1490" y2="745.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="823.84" x2="953.8" y2="823.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="823.84" x2="1242.3" y2="823.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="823.84" x2="1490" y2="823.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="901.84" x2="953.8" y2="901.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="901.84" x2="1242.3" y2="901.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="901.84" x2="1490" y2="901.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="110" y1="979.84" x2="953.8" y2="979.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="953.8" y1="979.84" x2="1242.3" y2="979.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1242.3" y1="979.84" x2="1490" y2="979.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<text x="110" y="98" font-family="'Instrument Sans', sans-serif" font-size="22" font-weight="600" letter-spacing="3.08" fill="rgb(200, 30, 21)" xml:space="preserve">KERN'S METHOD, BY HAND</text>
+<text x="110" y="164" font-family="Archivo, sans-serif" font-size="54" font-weight="300" letter-spacing="-0.54" fill="rgb(15, 17, 20)" xml:space="preserve">Results table: duty, LMTD, U and area</text>
+<text x="120" y="327.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" letter-spacing="1.26" fill="rgb(86, 93, 104)" xml:space="preserve">QUANTITY</text>
+<text x="1061.13" y="327.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" letter-spacing="1.26" fill="rgb(86, 93, 104)" xml:space="preserve">VALUE</text>
+<text x="1338.98" y="327.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" letter-spacing="1.26" fill="rgb(86, 93, 104)" xml:space="preserve">UNIT</text>
+<text x="120" y="404.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">Heat duty</text>
+<text x="1042.02" y="404.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">1,445.25</text>
+<text x="1344.59" y="404.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">kW</text>
+<text x="120" y="482.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">LMTD, counterflow</text>
+<text x="1062.2" y="482.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">85.15</text>
+<text x="1351.39" y="482.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">°C</text>
+<text x="120" y="560.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Correction factor F</text>
+<text x="1070.3" y="560.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.94</text>
+<text x="120" y="638.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Corrected LMTD</text>
+<text x="1062.2" y="638.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">80.04</text>
+<text x="1351.39" y="638.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">°C</text>
+<text x="120" y="716.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Overall coefficient, inner</text>
+<text x="1054.09" y="716.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">525.70</text>
+<text x="1319.45" y="716.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">W/m²·K</text>
+<text x="120" y="794.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Overall coefficient, outer</text>
+<text x="1054.09" y="794.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">402.77</text>
+<text x="1319.45" y="794.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">W/m²·K</text>
+<text x="120" y="872.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Required area, inner</text>
+<text x="1062.2" y="872.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">34.34</text>
+<text x="1349.2" y="872.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">m²</text>
+<text x="120" y="950.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">Required area, outer (design)</text>
+<text x="1061.92" y="950.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">37.40</text>
+<text x="1348.94" y="950.84" font-family="'Instrument Sans', sans-serif" font-size="27" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(200, 30, 21)" xml:space="preserve">m²</text>
+<text x="110" y="1125" font-family="'Instrument Sans', sans-serif" font-size="20" font-weight="400" fill="rgb(86, 93, 104)" xml:space="preserve">Kerosene 200 to 94 °C at 5.52 kg/s against crude oil 38 to 77 °C at 18.8 kg/s. The larger, outer area sizes the tubes.</text>
+</svg>

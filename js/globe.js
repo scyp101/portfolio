@@ -15,16 +15,30 @@ async function initGlobe(canvas, opts) {
   const ctx = canvas.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const cv = (n, f) => (getComputedStyle(canvas).getPropertyValue(n).trim() || f);
-  const RED = cv('--g-accent', css.getPropertyValue('--red-hot').trim() || '#FF3B2A');
-  const PAPER = cv('--g-line', css.getPropertyValue('--paper').trim() || '#F2EEE5');
-  const INK2 = cv('--g-sphere', css.getPropertyValue('--ink-2').trim() || '#211D1A');
-  const LANDF = cv('--g-land', '#2A2521');
-  const COOL = cv('--g-cool', '#4A72FF');
+  let NIGHT = '12,13,16', NIGHTA = .07, TXT = '#1B1F26';
+  let RED, PAPER, INK2, LANDF, COOL, HALO, HALO2, HI, COOLRGB, HALOA, RIM, RIM2, SPH1, SPH2, SPH3, LABEL;
+  function readColors() {
+    const c2 = getComputedStyle(document.documentElement);
+    RED = cv('--g-accent', c2.getPropertyValue('--red-hot').trim() || '#FF3B2A');
+    PAPER = cv('--g-line', c2.getPropertyValue('--paper').trim() || '#F2EEE5');
+    INK2 = cv('--g-sphere', c2.getPropertyValue('--ink-2').trim() || '#211D1A');
+    LANDF = cv('--g-land', '#2A2521'); COOL = cv('--g-cool', '#4A72FF');
+    HALO = cv('--g-halo', '255,59,42'); HALO2 = cv('--g-halo2', '216,38,29'); HI = cv('--g-hi', '255,120,90'); COOLRGB = cv('--g-cool-rgb', '74,114,255');
+    HALOA = parseFloat(cv('--g-halo-a', '1')); RIM = cv('--g-rim', '#FF7A5C');
+    RIM2 = cv('--g-rim2', '143,23,18');
+    NIGHT = cv('--g-night', '12,13,16'); NIGHTA = parseFloat(cv('--g-night-a', '.07')); TXT = cv('--g-text', '#1B1F26');
+    SPH1 = cv('--g-sph1', '#2B221E'); SPH2 = cv('--g-sph2', '#16110F'); SPH3 = cv('--g-sph3', '#0C0908'); LABEL = cv('--g-label', '#0E0B0A');
+  }
+  readColors();
+  addEventListener('themechange', readColors);
   const GFONT = cv('--g-font', 'Archivo, sans-serif');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* D177 globe variant (dev sample round): 'a' as before; 'b' sunflower dots with depth, real day and night, clean labels,
+     hovered country moves the stress-field load point. Chosen with ?gv=a|b (remembered for the session) */
+  const B = o.style === 'glow';   /* D221: globe variant b is the only globe */
   const D = Math.PI / 180;
 
-  const topo = await fetch(o.worldUrl).then((r) => r.json());
+  const topo = window.WORLD_110M || await fetch(o.worldUrl).then((r) => r.json());
   const features = topojson.feature(topo, topo.objects.countries).features;
   const land = topojson.feature(topo, topo.objects.land);
   const borders = topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
@@ -61,7 +75,7 @@ async function initGlobe(canvas, opts) {
   /* dot matrix (dots style only) */
   let dots = null;
   if (o.style === 'dots' || o.style === 'glow') {
-    dots = (window.GLOBE_DOTS || []).map((d) => ({ p: [d[0], d[1]], s: d[2] }));
+    dots = (window.GLOBE_DOTS_FIB || []).map((d) => ({ p: [d[0], d[1]], s: d[2] }));
   }
 
   function resize() {
@@ -109,20 +123,20 @@ async function initGlobe(canvas, opts) {
     const GLOW = o.style === 'glow', cx = W / 2, cy = H / 2;
     if (GLOW) {
       /* atmosphere: soft red halo, brighter towards the upper right, slowly breathing */
-      const br = reduce ? 1 : .86 + .14 * Math.sin(t / 1100);
+      const br = (reduce ? 1 : .86 + .14 * Math.sin(t / 1100)) * HALOA;
       let g = ctx.createRadialGradient(cx, cy, R * .92, cx, cy, R * 1.2);
-      g.addColorStop(0, 'rgba(255,59,42,0)'); g.addColorStop(.12, `rgba(255,59,42,${.42 * br})`); g.addColorStop(.4, `rgba(216,38,29,${.14 * br})`); g.addColorStop(1, 'rgba(55,10,13,0)');
+      g.addColorStop(0, `rgba(${HALO},0)`); g.addColorStop(.12, `rgba(${HALO},${.42 * br})`); g.addColorStop(.4, `rgba(${HALO2},${.14 * br})`); g.addColorStop(1, `rgba(${HALO2},0)`);
       ctx.globalAlpha = limb; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.2, 0, 7); ctx.fill();
       /* fourth accent: cool cobalt glow on the lower left (globe only) */
       let gc = ctx.createRadialGradient(cx - R * .45, cy + R * .45, 0, cx - R * .45, cy + R * .45, R * .7);
-      gc.addColorStop(0, `rgba(74,114,255,${.34 * br})`); gc.addColorStop(1, 'rgba(74,114,255,0)');
+      gc.addColorStop(0, `rgba(${COOLRGB},${.34 * br})`); gc.addColorStop(1, `rgba(${COOLRGB},0)`);
       ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(cx - R * .45, cy + R * .45, R * .7, 0, 7); ctx.fill();
       g = ctx.createRadialGradient(cx + R * .4, cy - R * .4, 0, cx + R * .4, cy - R * .4, R * .62);
-      g.addColorStop(0, `rgba(255,120,90,${.30 * br})`); g.addColorStop(1, 'rgba(255,59,42,0)');
+      g.addColorStop(0, `rgba(${HI},${.30 * br})`); g.addColorStop(1, `rgba(${HI},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + R * .4, cy - R * .4, R * .62, 0, 7); ctx.fill();
       /* shaded sphere */
       g = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
-      g.addColorStop(0, '#2B221E'); g.addColorStop(.7, '#16110F'); g.addColorStop(1, '#0C0908');
+      g.addColorStop(0, SPH1); g.addColorStop(.7, SPH2); g.addColorStop(1, SPH3);
       ctx.fillStyle = g; ctx.beginPath(); path(sphere); ctx.fill(); ctx.globalAlpha = 1;
     } else {
       ctx.fillStyle = INK2; ctx.globalAlpha = limb;
@@ -133,9 +147,50 @@ async function initGlobe(canvas, opts) {
     ctx.strokeStyle = RED; ctx.lineWidth = .5; ctx.globalAlpha = .14 * limb;
     ctx.beginPath(); path(grat); ctx.stroke(); ctx.globalAlpha = 1;
 
+    /* night side (variant b): the hemisphere facing away from the sun right now, softly shaded, with a fine terminator */
+    let anti = null;
+    if (B) {
+      const now = new Date(), doy = (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 864e5;
+      const dec = 23.44 * Math.sin(2 * Math.PI * (doy - 81) / 365), utc = now.getUTCHours() + now.getUTCMinutes() / 60;
+      const sunLon = ((12 - utc) * 15 + 540) % 360 - 180;
+      anti = [((sunLon + 360) % 360) - 180, -dec];
+      const night = d3.geoCircle().center(anti).radius(90)();
+      ctx.globalAlpha = limb; ctx.fillStyle = `rgba(${NIGHT},${NIGHTA})`; ctx.beginPath(); path(night); ctx.fill();
+      ctx.strokeStyle = `rgba(${NIGHT},${NIGHTA * 3.2})`; ctx.lineWidth = .8; ctx.setLineDash([3, 4]); ctx.beginPath(); path(night); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+
     /* land */
     const landA = reduce ? 1 : ease((t - 400) / 900);
-    if (o.style === 'dots' || o.style === 'glow') {
+    if (B) {
+      /* sunflower dots, round, smaller and fainter towards the rim (depth), dimmer on the night side; batched in 4 depth bands */
+      /* fast path: each dot's unit vector is precomputed; one rotation matrix per frame (from d3's own rotation) */
+      const vec = (ll) => { const l = ll[0] * D, f = ll[1] * D; return [Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)]; };
+      const ll = (v) => [Math.atan2(v[0], v[2]) / D, Math.asin(Math.max(-1, Math.min(1, v[1]))) / D];
+      const rf = d3.geoRotation(rot), M = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((e) => vec(rf(ll(e))));   // M[i] = image of basis i
+      const an = anti ? vec(anti) : null, bands = [[], [], [], []], sv = [[], [], [], []];
+      for (const d of dots) {
+        const v = d.v || (d.v = vec(d.p));
+        const z = v[0] * M[0][2] + v[1] * M[1][2] + v[2] * M[2][2]; if (z < .03) continue;
+        const x = v[0] * M[0][0] + v[1] * M[1][0] + v[2] * M[2][0], y = v[0] * M[0][1] + v[1] * M[1][1] + v[2] * M[2][1];
+        const k = Math.min(3, Math.floor(z * 4));
+        const sc = d.s >= 0 ? served[d.s] : null, on = sc && sc.arrived ? ease((t - sc.at) / 600) : 0;
+        const dark = an && v[0] * an[0] + v[1] * an[1] + v[2] * an[2] > 0;
+        (on > 0 ? sv : bands)[k].push(W / 2 + R * x, H / 2 - R * y, dark ? 1 : 0);
+      }
+      for (let k = 0; k < 4; k++) {
+        const z = (k + .5) / 4, r = .55 + .75 * z;
+        for (const [arr, col, a0] of [[bands[k], PAPER, .16 + .34 * z], [sv[k], RED, .45 + .5 * z]]) {
+          if (!arr.length) continue;
+          for (const night of [0, 1]) {
+            /* at 1 to 2 px a square reads as a dot and costs far less than an arc */
+            ctx.fillStyle = col; ctx.globalAlpha = landA * a0 * (night ? .62 : 1);
+            const d2 = r * 2;
+            for (let i = 0; i < arr.length; i += 3) if (arr[i + 2] === night) ctx.fillRect(arr[i] - r, arr[i + 1] - r, d2, d2);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    } else if (o.style === 'dots' || o.style === 'glow') {
       const c = [-rot[0], -rot[1]];
       for (const d of dots) {
         if (d3.geoDistance(d.p, c) > 1.55) continue;
@@ -171,7 +226,7 @@ async function initGlobe(canvas, opts) {
     if (hovered) { ctx.strokeStyle = PAPER; ctx.lineWidth = 1.2; ctx.globalAlpha = .9; ctx.beginPath(); path(hovered); ctx.stroke(); ctx.globalAlpha = 1; }
 
     /* limb, drawn in as a sweep */
-    if (GLOW) { const lg = ctx.createLinearGradient(cx + R, cy - R, cx - R, cy + R); lg.addColorStop(0, '#FF7A5C'); lg.addColorStop(.45, RED); lg.addColorStop(.8, 'rgba(143,23,18,.5)'); lg.addColorStop(1, COOL); ctx.strokeStyle = lg; ctx.lineWidth = 1.6; }
+    if (GLOW) { const lg = ctx.createLinearGradient(cx + R, cy - R, cx - R, cy + R); lg.addColorStop(0, RIM); lg.addColorStop(.45, RED); lg.addColorStop(.8, `rgba(${RIM2},.5)`); lg.addColorStop(1, COOL); ctx.strokeStyle = lg; ctx.lineWidth = 1.6; }
     else { ctx.strokeStyle = RED; ctx.lineWidth = 1.2; }
     ctx.globalAlpha = .9;
     ctx.beginPath(); ctx.arc(W / 2, H / 2, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * limb); ctx.stroke(); ctx.globalAlpha = 1;
@@ -212,9 +267,15 @@ async function initGlobe(canvas, opts) {
         boxes.push([bx, by, bw]);
         const a = Math.min(1, (t - c.at) / 500) * limb; if (a <= 0) continue;
         const txt = c.label.toUpperCase(), w = ctx.measureText(txt).width + 14, x = q.x + 9, y = q.y - 20;
-        ctx.globalAlpha = a * .92; ctx.fillStyle = '#0E0B0A'; ctx.fillRect(x, y - 8, w, 16);
+        if (B) {   /* clean label: graphite caps with a red tick, a sphere-coloured halo keeps it legible over dots */
+          ctx.globalAlpha = a; ctx.fillStyle = RED; ctx.fillRect(x, y - 6, 2, 12);
+          ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = LABEL; ctx.strokeText(txt, x + 7, y + .5);
+          ctx.fillStyle = TXT; ctx.fillText(txt, x + 7, y + .5);
+        } else {
+        ctx.globalAlpha = a * .92; ctx.fillStyle = LABEL; ctx.fillRect(x, y - 8, w, 16);
         ctx.fillStyle = RED; ctx.fillRect(x, y - 8, 2, 16);
         ctx.globalAlpha = a; ctx.fillStyle = PAPER; ctx.fillText(txt, x + 8, y + .5);
+        }
         ctx.strokeStyle = RED; ctx.lineWidth = .8; ctx.globalAlpha = a * .7; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(x, y + 8); ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -279,13 +340,14 @@ async function initGlobe(canvas, opts) {
       hovered = ll ? features.find((f) => d3.geoContains(f, ll)) || null : null;
       hoverServed = hovered ? served.find((c) => c.f === hovered && c.arrived) || null : null;
       setTip(hovered, e.clientX, e.clientY);
+      if (B) { let at = null; if (hovered) { const q = p3(hoverServed ? hoverServed.centroid : d3.geoCentroid(hovered), 1); if (q.vis) at = { x: b.left + q.x, y: b.top + q.y }; } dispatchEvent(new CustomEvent('globe-hover', { detail: at })); }
       if (reduce) draw(1e9);
     }
   });
   const end = () => { dragging = false; canvas.style.cursor = 'grab'; };
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('pointerleave', () => { hovered = hoverServed = null; setTip(null); });
+  canvas.addEventListener('pointerleave', () => { hovered = hoverServed = null; setTip(null); if (B) dispatchEvent(new CustomEvent('globe-hover', { detail: null })); });
 
   function setTip(f, x, y) {
     const tip = o.tip; if (!tip) return;

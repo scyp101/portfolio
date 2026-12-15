@@ -7,11 +7,15 @@
 <meta name="description" content="Contact Kamil Siddiqui, mechanical design engineer in Karachi, Pakistan.">
 <meta property="og:title" content="Contact | Kamil Siddiqui">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23D8261D'/%3E%3C/svg%3E">
+<script>(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('theme'))localStorage.setItem('theme',q.get('theme'));d.setAttribute('data-theme',localStorage.getItem('theme')||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
-<body class="red-page" data-page="contact" data-base="">
+<!-- D220: white page like the others (Kamil); only the header stays red. Was class="red-page" and main.on-red. -->
+<body class="ct-page" data-page="contact" data-base="">
 <header id="hd"></header>
-<main class="ct on-red">
+<main class="ct">
   <div class="box">
     <a class="ct-head" href="#form" aria-label="Inquire, go to the form"><span class="big split" aria-hidden="true">Inquire</span><span class="arr" aria-hidden="true">&#8599;</span></a>
     <div class="ct-grid">
@@ -20,7 +24,7 @@
         <div><dt>Based in</dt><dd>Karachi, Pakistan (PKT, UTC+5)</dd></div>
         <div><dt>My time right now</dt><dd class="clockbig" id="clock12">--:--:-- PKT</dd><p class="clocksub" id="clock24">--:-- · UTC+5</p></div>
         <div><dt>Response time</dt><dd>Within 24 hours, usually much faster</dd></div>
-        <div><dt>Prefer LinkedIn?</dt><dd><a href="https://www.linkedin.com/in/kamil-siddiqui-me/" rel="noopener">Message me on LinkedIn &#8594;</a></dd></div>
+        <div><dt>Prefer LinkedIn?</dt><dd><a class="li-link" href="https://www.linkedin.com/in/kamil-siddiqui-me/" rel="noopener">Message me on LinkedIn<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a></dd></div>
       </dl>
       <form class="ct-form rise" id="form" action="https://formspree.io/f/xdegwvyl" method="POST" novalidate>
         <div class="fld"><label for="f-name">Name*</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err">Please enter your name</span></div>
@@ -42,5 +46,6 @@
 <script src="js/site-data.js"></script>
 <script src="js/site.js"></script>
 <script src="js/fx.js" defer></script>
+<script src="js/stressfield.js" defer></script>
 </body>
 </html>

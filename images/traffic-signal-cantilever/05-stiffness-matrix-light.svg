@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-label="Global stiffness matrix, 9x9 reduced to 6x6">
+<style>@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap');</style>
+<rect x="591.7" y="561.34" width="119.06" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="561.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="561.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="561.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="561.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="561.34" width="119.06" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="591.7" y="614.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="614.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="614.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="614.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="614.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="614.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="591.7" y="666.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="666.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="666.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="666.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="666.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="666.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="591.7" y="718.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="718.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="718.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="718.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="718.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="718.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="591.7" y="770.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="770.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="770.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="770.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="770.34" width="117.56" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="770.34" width="119.06" height="52" fill="rgb(238, 240, 243)"/>
+<rect x="591.7" y="822.34" width="119.06" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="710.77" y="822.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="828.33" y="822.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="945.89" y="822.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="1063.45" y="822.34" width="117.56" height="53" fill="rgb(238, 240, 243)"/>
+<rect x="1181.02" y="822.34" width="119.06" height="53" fill="rgb(238, 240, 243)"/>
+<line x1="167.05" y1="402.84" x2="239.02" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="239.02" y1="402.84" x2="356.58" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="356.58" y1="402.84" x2="474.14" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="474.14" y1="402.84" x2="591.7" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="591.7" y1="402.84" x2="710.77" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="710.77" y1="402.84" x2="828.33" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="828.33" y1="402.84" x2="945.89" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="945.89" y1="402.84" x2="1063.45" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="1063.45" y1="402.84" x2="1181.02" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="1181.02" y1="402.84" x2="1300.08" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="1327.58" y1="402.84" x2="1432.95" y2="402.84" stroke="rgb(15, 17, 20)" stroke-width="2"/>
+<line x1="167.05" y1="455.84" x2="239.02" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="455.84" x2="356.58" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="455.84" x2="474.14" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="455.84" x2="591.7" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="591.7" y1="455.84" x2="710.77" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="455.84" x2="828.33" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="455.84" x2="945.89" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="455.84" x2="1063.45" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="455.84" x2="1181.02" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1181.02" y1="455.84" x2="1300.08" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="455.84" x2="1432.95" y2="455.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="507.84" x2="239.02" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="507.84" x2="356.58" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="507.84" x2="474.14" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="507.84" x2="591.7" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="591.7" y1="507.84" x2="710.77" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="507.84" x2="828.33" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="507.84" x2="945.89" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="507.84" x2="1063.45" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="507.84" x2="1181.02" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1181.02" y1="507.84" x2="1300.08" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="507.84" x2="1432.95" y2="507.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="560.84" x2="239.02" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="560.84" x2="356.58" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="560.84" x2="474.14" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="560.84" x2="591.7" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="591.7" y1="560.84" x2="710.77" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="560.84" x2="828.33" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="560.84" x2="945.89" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="560.84" x2="1063.45" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="560.84" x2="1181.02" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1181.02" y1="560.84" x2="1300.08" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="560.84" x2="1432.95" y2="560.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="613.84" x2="239.02" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="613.84" x2="356.58" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="613.84" x2="474.14" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="613.84" x2="591.7" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="561.34" x2="593.2" y2="614.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="562.84" x2="710.77" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="613.84" x2="710.77" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="562.84" x2="828.33" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="710.77" y1="613.84" x2="828.33" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="562.84" x2="945.89" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="828.33" y1="613.84" x2="945.89" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="562.84" x2="1063.45" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="945.89" y1="613.84" x2="1063.45" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="562.84" x2="1181.02" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1063.45" y1="613.84" x2="1181.02" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1298.58" y1="561.34" x2="1298.58" y2="614.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="562.84" x2="1300.08" y2="562.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="613.84" x2="1300.08" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="613.84" x2="1432.95" y2="613.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="665.84" x2="239.02" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="665.84" x2="356.58" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="665.84" x2="474.14" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="665.84" x2="591.7" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="614.34" x2="593.2" y2="666.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="665.84" x2="710.77" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="665.84" x2="828.33" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="665.84" x2="945.89" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="665.84" x2="1063.45" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="665.84" x2="1181.02" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1298.58" y1="614.34" x2="1298.58" y2="666.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="665.84" x2="1300.08" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="665.84" x2="1432.95" y2="665.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="717.84" x2="239.02" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="717.84" x2="356.58" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="717.84" x2="474.14" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="717.84" x2="591.7" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="666.34" x2="593.2" y2="718.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="717.84" x2="710.77" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="717.84" x2="828.33" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="717.84" x2="945.89" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="717.84" x2="1063.45" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="717.84" x2="1181.02" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1298.58" y1="666.34" x2="1298.58" y2="718.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="717.84" x2="1300.08" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="717.84" x2="1432.95" y2="717.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="769.84" x2="239.02" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="769.84" x2="356.58" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="769.84" x2="474.14" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="769.84" x2="591.7" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="718.34" x2="593.2" y2="770.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="769.84" x2="710.77" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="769.84" x2="828.33" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="769.84" x2="945.89" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="769.84" x2="1063.45" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="769.84" x2="1181.02" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1298.58" y1="718.34" x2="1298.58" y2="770.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="769.84" x2="1300.08" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="769.84" x2="1432.95" y2="769.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="821.84" x2="239.02" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="821.84" x2="356.58" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="821.84" x2="474.14" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="821.84" x2="591.7" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="770.34" x2="593.2" y2="822.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="821.84" x2="710.77" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="710.77" y1="821.84" x2="828.33" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="828.33" y1="821.84" x2="945.89" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="945.89" y1="821.84" x2="1063.45" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1063.45" y1="821.84" x2="1181.02" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1298.58" y1="770.34" x2="1298.58" y2="822.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="821.84" x2="1300.08" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="1327.58" y1="821.84" x2="1432.95" y2="821.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="167.05" y1="874.84" x2="239.02" y2="874.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="239.02" y1="874.84" x2="356.58" y2="874.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="356.58" y1="874.84" x2="474.14" y2="874.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="474.14" y1="874.84" x2="591.7" y2="874.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<line x1="593.2" y1="822.34" x2="593.2" y2="875.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="591.7" y1="873.84" x2="710.77" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="710.77" y1="873.84" x2="828.33" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="828.33" y1="873.84" x2="945.89" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="945.89" y1="873.84" x2="1063.45" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1063.45" y1="873.84" x2="1181.02" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1298.58" y1="822.34" x2="1298.58" y2="875.34" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1181.02" y1="873.84" x2="1300.08" y2="873.84" stroke="rgb(200, 30, 21)" stroke-width="3"/>
+<line x1="1327.58" y1="874.84" x2="1432.95" y2="874.84" stroke="rgb(216, 219, 225)" stroke-width="1"/>
+<text x="110" y="98" font-family="'Instrument Sans', sans-serif" font-size="22" font-weight="600" letter-spacing="3.08" fill="rgb(200, 30, 21)" xml:space="preserve">FRAME STIFFNESS METHOD, BASE CASE</text>
+<text x="110" y="164" font-family="Archivo, sans-serif" font-size="54" font-weight="300" letter-spacing="-0.54" fill="rgb(15, 17, 20)" xml:space="preserve">Global stiffness matrix, 9x9 reduced to 6x6</text>
+<text x="314.42" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="400" letter-spacing="0.38" fill="rgb(169, 175, 184)" xml:space="preserve">d1x</text>
+<text x="432.11" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="400" letter-spacing="0.38" fill="rgb(169, 175, 184)" xml:space="preserve">d1y</text>
+<text x="556.34" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="400" letter-spacing="0.38" fill="rgb(169, 175, 184)" xml:space="preserve">Φ1</text>
+<text x="664.08" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">d2x</text>
+<text x="782.61" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">d2y</text>
+<text x="906.94" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">Φ2</text>
+<text x="1016.84" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">d3x</text>
+<text x="1134.89" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">d3y</text>
+<text x="1260.72" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">Φ3</text>
+<text x="1409.28" y="381.84" font-family="'Instrument Sans', sans-serif" font-size="19" font-weight="600" letter-spacing="0.38" fill="rgb(86, 93, 104)" xml:space="preserve">F</text>
+<text x="179.05" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">d1x</text>
+<text x="263.61" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00024</text>
+<text x="449.53" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="486.14" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00057</text>
+<text x="605.2" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00024</text>
+<text x="803.72" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="840.33" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00057</text>
+<text x="1038.84" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1156.41" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1275.47" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1408.34" y="437.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="179.05" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">d1y</text>
+<text x="331.97" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="381.17" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">1.60884</text>
+<text x="567.09" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="686.16" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="722.77" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−1.60884</text>
+<text x="921.28" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1038.84" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1156.41" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1275.47" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1352.17" y="489.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−68.95</text>
+<text x="179.05" y="542.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">Φ1</text>
+<text x="251.02" y="542.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00057</text>
+<text x="449.53" y="542.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="498.73" y="542.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00182</text>
+<text x="617.8" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00057</text>
+<text x="803.72" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="852.92" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00091</text>
+<text x="1038.84" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1156.41" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1275.47" y="541.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="1408.34" y="542.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="179.05" y="595.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">d2x</text>
+<text x="251.02" y="595.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00024</text>
+<text x="449.53" y="595.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="497.23" y="595.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00057</text>
+<text x="617.8" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">2.57438</text>
+<text x="803.72" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="852.92" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00057</text>
+<text x="957.89" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−2.57414</text>
+<text x="1156.41" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1273.97" y="595.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1408.34" y="595.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="179.05" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">d2y</text>
+<text x="331.97" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="368.58" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−1.60884</text>
+<text x="565.59" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="686.16" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="735.36" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">1.60981</text>
+<text x="852.92" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="1038.84" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1075.45" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00097</text>
+<text x="1205.61" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="1339.58" y="647.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−112.04</text>
+<text x="179.05" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Φ2</text>
+<text x="251.02" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">−0.00057</text>
+<text x="449.53" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="497.23" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0.00091</text>
+<text x="617.8" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00057</text>
+<text x="735.36" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="852.92" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00473</text>
+<text x="1038.84" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1075.45" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00146</text>
+<text x="1205.61" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="1352.17" y="699.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−21.55</text>
+<text x="179.05" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">d3x</text>
+<text x="331.97" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="449.53" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="565.59" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="605.2" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−2.57414</text>
+<text x="803.72" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="921.28" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="970.48" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">2.57414</text>
+<text x="1156.41" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1273.97" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1408.34" y="751.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="179.05" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">d3y</text>
+<text x="331.97" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="449.53" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="565.59" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="686.16" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="722.77" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00097</text>
+<text x="840.33" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00146</text>
+<text x="1038.84" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1088.05" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00097</text>
+<text x="1193.02" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00146</text>
+<text x="1339.58" y="803.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−190.24</text>
+<text x="179.05" y="856.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">Φ3</text>
+<text x="331.97" y="856.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="449.53" y="856.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="565.59" y="856.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(169, 175, 184)" xml:space="preserve">0</text>
+<text x="686.16" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="735.36" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="852.92" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00146</text>
+<text x="1038.84" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0</text>
+<text x="1075.45" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">−0.00146</text>
+<text x="1205.61" y="855.84" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="400" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">0.00291</text>
+<text x="1364.77" y="856.34" font-family="'Instrument Sans', sans-serif" font-size="21" font-weight="600" style="font-variant-numeric:tabular-nums" fill="rgb(15, 17, 20)" xml:space="preserve">21.55</text>
+<text x="110" y="1077" font-family="'Instrument Sans', sans-serif" font-size="20" font-weight="400" fill="rgb(86, 93, 104)" xml:space="preserve">[K] in units of 10⁷ (N/m, N and N·m per radian), assembled from the 4.8 m post and the 3 m arm, steel tube 5 cm outer and 4.5 cm inner diameter. Node 1</text>
+<text x="110" y="1101" font-family="'Instrument Sans', sans-serif" font-size="20" font-weight="400" fill="rgb(86, 93, 104)" xml:space="preserve">is fixed, so its rows and columns (grey) drop out; the boxed 6x6 block is solved against the load vector F (N and N·m): the weight of both members and</text>
+<text x="110" y="1125" font-family="'Instrument Sans', sans-serif" font-size="20" font-weight="400" fill="rgb(86, 93, 104)" xml:space="preserve">the 15 kg signal.</text>
+</svg>

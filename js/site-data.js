@@ -242,7 +242,7 @@ var SITE = /*DATA*/{
   "overnight": {
    "what": "Fresh AI agents build one self-contained tool or report per run while I'm offline.",
    "wake": "I wake up to a finished build I can use or improve.",
-   "count": "20 builds from July to November 2026: engineering tools, personal tools, and sourced reports.",
+   "count": "23 builds from July to December 2026: engineering tools, personal tools, sourced reports and audits.",
    "register": "Each build is tracked in a register with its number, date, type and status, beside an ideas backlog and a lessons file.",
    "prompt": "The build prompt has gone through 4 versions.",
    "guard": "a register guard that gives the next build number and checks open claims",
@@ -489,34 +489,103 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "AHP decision matrix for 4 cooling methods",
-     "ready": false
+     "file": "06.jpg",
+     "caption": "Field test: panel temperature, 9 am to 4 pm",
+     "ready": true,
+     "vec": "01-field-test"
     },
     {
-     "file": "02.jpg",
-     "caption": "Circular against rectangular pipe after a 180° bend",
-     "ready": false
+     "file": "01.jpg",
+     "caption": "AHP decision matrix for 4 cooling methods",
+     "ready": true,
+     "vec": "01-ahp-table10",
+     "at": 0
+    },
+    {
+     "file": "01-0043.jpg",
+     "caption": "CAD model of the cooling pipe build",
+     "ready": true,
+     "at": 2,
+     "solo": true
     },
     {
      "file": "03.jpg",
-     "caption": "COMSOL cell temperature, uncooled against cooled panel",
-     "ready": false
+     "caption": "Vertical pipes, cell temperature [K] at 0.1, 0.3 and 0.5 m/s: (a) to (f) are 1, 3, 5, 7, 9 and 11 bends",
+     "ready": true,
+     "at": 2,
+     "ratio": "1318 / 1091"
+    },
+    {
+     "file": "01-0044.jpg",
+     "caption": "Vertical layout, 3 bends, the case selected: (a) thermal grease, (b) pipe",
+     "ready": true,
+     "at": 2
+    },
+    {
+     "file": "01-0049.jpg",
+     "caption": "Horizontal pipes, same inlet and outlet, cell temperature [K] at 0.1, 0.3 and 0.5 m/s: (a) to (h) are 3 to 17 bends",
+     "ready": true,
+     "at": 2,
+     "ratio": "1013 / 1093"
+    },
+    {
+     "file": "01-0048.jpg",
+     "caption": "Horizontal layout, 3 bends: (a) thermal grease, (b) pipe",
+     "ready": true,
+     "at": 2
+    },
+    {
+     "file": "vec-01-results-grid.jpg",
+     "caption": "More bends cool the cells; faster water costs pumping power",
+     "ready": true,
+     "vec": "01-results-grid",
+     "at": 2,
+     "wide": true,
+     "ratio": "1600 / 1500"
+    },
+    {
+     "file": "01-0054.jpg",
+     "caption": "Selected series configuration with more panels",
+     "ready": true,
+     "at": 2
+    },
+    {
+     "file": "vec-01-0053-panels.jpg",
+     "caption": "Cell temperature spread grows with each added panel",
+     "ready": true,
+     "vec": "01-0053-panels",
+     "at": 2
     },
     {
      "file": "04.jpg",
      "caption": "MATLAB flow split across 2 parallel panels",
-     "ready": false
+     "ready": true,
+     "vec": "01-flow-split",
+     "at": 3
     },
     {
-     "file": "05.jpg",
-     "caption": "Test rig with radiator, pump and ESP32 logger",
-     "ready": false
+     "file": "vec-01-flow-split-equations.jpg",
+     "caption": "Loop equations 01 to 03",
+     "ready": true,
+     "vec": "01-flow-split-equations",
+     "at": 3
     },
     {
-     "file": "06.jpg",
-     "caption": "Field test: panel temperature, 9 am to 4 pm",
-     "ready": false
+     "file": "01-0074.jpg",
+     "caption": "Data logger schematic",
+     "ready": true,
+     "at": 4
+    },
+    {
+     "file": "01-0103.jpg",
+     "caption": "Data logger in its enclosed, weather-sealed box",
+     "ready": true,
+     "at": 4
+    },
+    {
+     "file": "02.jpg",
+     "caption": "Circular against rectangular pipe after a 180° bend",
+     "ready": true
     }
    ],
    "nda": false,
@@ -547,7 +616,7 @@ var SITE = /*DATA*/{
     "rows": [
      [
       "Pipe section",
-      "Circular, rectangular (15 x 15 mm), both with 2 mm walls",
+      "Circular (21 mm outer diameter), rectangular (21 x 21 mm), both with 2 mm walls",
       "Circular",
       "Lower peak stress and a section that stayed close to round"
      ]
@@ -574,30 +643,53 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
+     "file": "sections-rig.jpg",
+     "caption": "Circular and rectangular sections with the rig set up for each",
+     "ready": true,
+     "vec": "02-sections-rig"
+    },
+    {
+     "file": "01-0037.jpg",
+     "caption": "Bending rig with its parts named",
+     "ready": true,
+     "at": 0,
+     "vec": "01-0037-rig-parts"
+    },
+    {
      "file": "01.jpg",
-     "caption": "Pulley and arm bending rig in LS-DYNA",
-     "ready": false
+     "caption": "Circular pipe on the rig, meshed",
+     "ready": true,
+     "at": 1
+    },
+    {
+     "file": "02-0032.jpg",
+     "caption": "Rectangular pipe on the rig, meshed",
+     "ready": true,
+     "at": 1
     },
     {
      "file": "02.jpg",
      "caption": "Circular pipe after the 180° bend, von Mises stress",
-     "ready": false
+     "ready": true,
+     "at": 3
     },
     {
      "file": "03.jpg",
      "caption": "Rectangular pipe after the bend, inward distortion",
-     "ready": false
+     "ready": true,
+     "at": 3
     },
     {
-     "file": "04.jpg",
-     "caption": "Cross-sections compared at the middle of the bend",
-     "ready": false
+     "file": "02-0124.jpg",
+     "caption": "Circular pipe cross-section at the middle of the bend",
+     "ready": true,
+     "at": 3
     },
     {
-     "file": "05.jpg",
-     "caption": "Mesh refinement at the contact zones",
-     "ready": false,
-     "hideUntilReady": true
+     "file": "02-0125.jpg",
+     "caption": "Rectangular pipe cross-section at the middle of the bend",
+     "ready": true,
+     "at": 3
     }
    ],
    "nda": false,
@@ -683,35 +775,64 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "STL import against the rebuilt parametric model",
-     "ready": false
+     "file": "variants-4.jpg",
+     "caption": "Slim and chubby, each with the handle high and low",
+     "ready": true,
+     "hd": "variants-4-hd.webp"
     },
     {
-     "file": "02.jpg",
-     "caption": "Both variants, side by side",
-     "ready": false
+     "file": "slim-chubby.jpg",
+     "caption": "Slim and chubby, handle in its 2 positions",
+     "ready": true,
+     "hd": "slim-chubby-hd.webp",
+     "at": 1
     },
     {
      "file": "03.jpg",
      "caption": "Bayonet lid and spill-proof sip plug, exploded",
-     "ready": false
+     "ready": true,
+     "at": 3
     },
     {
-     "file": "04.jpg",
-     "caption": "Flex-lift button and rotating handle with detent",
-     "ready": false
+     "file": "03-0119.jpg",
+     "caption": "Sip hole and the sip hole cover that closes it",
+     "ready": true,
+     "hd": "03-0119-hd.webp",
+     "at": 4
     },
     {
-     "file": "05.jpg",
-     "caption": "Printed prototype in the client's hands",
-     "ready": false,
-     "hideUntilReady": true
+     "file": "03-0115.jpg",
+     "caption": "Close-up of the handle, slim",
+     "ready": true,
+     "hd": "03-0115-hd.webp",
+     "at": 4
     },
     {
-     "file": "06.jpg",
+     "file": "lid-3-positions.jpg",
+     "caption": "Bayonet lid in its 3 drinking positions, seen from above",
+     "ready": true,
+     "hd": "lid-3-positions-hd.webp",
+     "at": 3
+    },
+    {
+     "file": "03-carrier.jpg",
      "caption": "Carrying case holding 6 mugs",
-     "ready": false
+     "ready": false,
+     "at": 6
+    },
+    {
+     "file": "03-carrier-empty.jpg",
+     "caption": "Carrying case, empty",
+     "ready": false,
+     "at": 6
+    },
+    {
+     "file": "colours-slim-chubby.jpg",
+     "caption": "Slim and chubby in 6 colours, back view, handle up",
+     "ready": true,
+     "hd": "colours-slim-chubby-hd.webp",
+     "at": 6,
+     "wide": true
     }
    ],
    "reviews": [
@@ -817,41 +938,49 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Spider robot as built, inside the A4 footprint",
-     "ready": false
-    },
-    {
-     "file": "02.jpg",
-     "caption": "AutoCAD layout of the spider's crank leg",
-     "ready": false
+     "file": "gait.mp4",
+     "caption": "Jansen gait animation",
+     "ready": true,
+     "video": true
     },
     {
      "file": "03.jpg",
      "caption": "Jansen linkage in AutoCAD with fixed pivots",
-     "ready": false
-    },
-    {
-     "file": "04.jpg",
-     "caption": "Jansen walker with Arduino, motor and battery",
-     "ready": false
-    },
-    {
-     "file": "gait.mp4",
-     "caption": "Jansen gait animation",
-     "ready": false,
-     "video": true
+     "ready": true,
+     "vec": "04-walkers-jansen-walker-anim",
+     "at": 1
     },
     {
      "file": "06.jpg",
      "caption": "Klann walker, 4 legs, motion study frame",
-     "ready": false
+     "ready": true,
+     "vec": "04-walkers-klann-walker-anim",
+     "at": 2
     },
     {
-     "file": "07.jpg",
-     "caption": "Klann bar lengths from the optimizer",
+     "file": "02.jpg",
+     "caption": "AutoCAD layout of the spider's crank leg",
+     "ready": true,
+     "vec": "04-walkers-2-jansen-anim",
+     "at": 0
+    },
+    {
+     "file": "04.jpg",
+     "caption": "Jansen walker with Arduino, motor and battery",
      "ready": false,
-     "hideUntilReady": true
+     "at": 1
+    },
+    {
+     "file": "01.jpg",
+     "caption": "Spider robot CAD model",
+     "ready": false,
+     "at": 0
+    },
+    {
+     "file": "klann-render.jpg",
+     "caption": "Klann walker, 4 leg assembly with the motor",
+     "ready": false,
+     "at": 2
     }
    ],
    "nda": false,
@@ -918,24 +1047,37 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
+     "file": "05-0005.jpg",
+     "caption": "The signal cantilever in use",
+     "ready": true
+    },
+    {
      "file": "01.jpg",
      "caption": "Frame model of the pole with loads",
-     "ready": false
+     "ready": true,
+     "vec": "05-frame-model",
+     "at": 1
     },
     {
      "file": "02.jpg",
      "caption": "Global stiffness matrix, 9x9 reduced to 6x6",
-     "ready": false
-    },
-    {
-     "file": "03.jpg",
-     "caption": "Ansys deformation plot at the optimal diameter",
-     "ready": false
+     "ready": true,
+     "vec": "05-stiffness-matrix",
+     "at": 1
     },
     {
      "file": "04.jpg",
      "caption": "Outer diameter against tip deflection, steel and aluminium",
-     "ready": false
+     "ready": true,
+     "vec": "05-diameter-deflection",
+     "at": 3
+    },
+    {
+     "file": "vec-05-reactions.jpg",
+     "caption": "Base reactions against outer diameter, steel and aluminium",
+     "ready": true,
+     "vec": "05-reactions",
+     "at": 3
     }
    ],
    "nda": false,
@@ -1013,19 +1155,24 @@ var SITE = /*DATA*/{
    "group": "case",
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Measured tip vibration with the decrement fit",
-     "ready": false
+     "file": "02.jpg",
+     "caption": "Impulse responses of the 5 PID gain sets",
+     "ready": true,
+     "vec": "06-pid-bump-tests"
     },
     {
-     "file": "02.jpg",
-     "caption": "Step responses of the 5 PID gain sets",
-     "ready": false
+     "file": "vec-06-proportional-tests.jpg",
+     "caption": "Impulse responses without PID: open loop, unity feedback, P control",
+     "ready": true,
+     "vec": "06-proportional-tests",
+     "at": 2
     },
     {
      "file": "03.jpg",
      "caption": "Final closed-loop response, Kp 500, Ki 320, Kd 180",
-     "ready": false
+     "ready": true,
+     "vec": "06-final-response",
+     "at": 4
     }
    ],
    "nda": false,
@@ -1056,24 +1203,21 @@ var SITE = /*DATA*/{
    "images": [
     {
      "file": "01.jpg",
-     "caption": "Diverter render mounted on the AC outlet",
-     "ready": false
-    },
-    {
-     "file": "02.jpg",
-     "caption": "Split line angled to fit the print bed",
+     "caption": "Diverter, render of the full model",
      "ready": false
     },
     {
      "file": "03.jpg",
      "caption": "Revised joint after the failed test print",
-     "ready": false
+     "ready": true,
+     "at": 3
     },
     {
      "file": "04.jpg",
-     "caption": "Printed diverter installed above the door",
-     "ready": false,
-     "hideUntilReady": true
+     "caption": "The three printed versions side by side",
+     "ready": true,
+     "hd": "04-hd.webp",
+     "at": 3
     }
    ],
    "textOnly": false,
@@ -1158,11 +1302,6 @@ var SITE = /*DATA*/{
      "file": "03.jpg",
      "caption": "Exploded view of the dispenser parts",
      "ready": false
-    },
-    {
-     "file": "04.jpg",
-     "caption": "Concept image of the dispenser in use",
-     "ready": false
     }
    ],
    "textOnly": false,
@@ -1205,24 +1344,37 @@ var SITE = /*DATA*/{
    "did": [],
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Trailer axle range, 4K render on white",
-     "ready": false
+     "file": "axle-row.jpg",
+     "caption": "Straight, dropper and gullwing axles, 4K renders on white",
+     "ready": true,
+     "hd": "axle-row-hd.webp"
     },
     {
-     "file": "02.jpg",
-     "caption": "Straight, dropper and gullwing axle types",
-     "ready": false
+     "file": "close-hub.jpg",
+     "caption": "Close-up: hub flange and stub spindle",
+     "ready": true,
+     "at": 1,
+     "ratio": "1 / 1"
     },
     {
-     "file": "03.jpg",
-     "caption": "Core axle parts that build every configuration",
-     "ready": false
+     "file": "close-bracket.jpg",
+     "caption": "Close-up: dropper hanger bracket and pivot bolt",
+     "ready": true,
+     "at": 1,
+     "ratio": "1 / 1"
+    },
+    {
+     "file": "close-tube-end.jpg",
+     "caption": "Close-up: open square tube at the dropper's far end",
+     "ready": true,
+     "at": 1,
+     "ratio": "1 / 1"
     },
     {
      "file": "04.jpg",
      "caption": "1,500 kg and 1,750 kg variants side by side",
-     "ready": false
+     "ready": false,
+     "at": 1
     }
    ],
    "textOnly": false,
@@ -1295,11 +1447,6 @@ var SITE = /*DATA*/{
      "ready": false
     },
     {
-     "file": "03.jpg",
-     "caption": "Rear suspension assembly within the agreed envelope",
-     "ready": false
-    },
-    {
      "file": "04.jpg",
      "caption": "Suspension coil spring and mounts, detail",
      "ready": false
@@ -1352,13 +1499,13 @@ var SITE = /*DATA*/{
    "did": [],
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Dual-phone camera rig, front view",
+     "file": "02.jpg",
+     "caption": "Phone bays sized for iPhone 16 to 16 Pro Max",
      "ready": false
     },
     {
-     "file": "02.jpg",
-     "caption": "Phone bays sized for iPhone 16 to 16 Pro Max",
+     "file": "01.jpg",
+     "caption": "Dual-phone camera rig, front view",
      "ready": false
     },
     {
@@ -1408,7 +1555,7 @@ var SITE = /*DATA*/{
    "images": [
     {
      "file": "01.jpg",
-     "caption": "Embossed text tower, colored render",
+     "caption": "Embossed text tower render",
      "ready": false
     },
     {
@@ -1461,24 +1608,22 @@ var SITE = /*DATA*/{
    "did": [],
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Snap-fit enclosure, matte grey render",
-     "ready": false
-    },
-    {
-     "file": "02.jpg",
-     "caption": "Glossy red render of the same enclosure",
-     "ready": false
-    },
-    {
      "file": "03.jpg",
-     "caption": "Halves apart, showing the snap-fit joint",
-     "ready": false
+     "caption": "Exploded view of the snap-fit enclosure",
+     "ready": true
+    },
+    {
+     "file": "13-red.jpg",
+     "caption": "Snap-fit enclosure, matte render",
+     "ready": true,
+     "hd": "13-red-hd.webp",
+     "at": 2
     },
     {
      "file": "04.jpg",
-     "caption": "Reset button and port cutouts",
-     "ready": false
+     "caption": "DC power port and USB port cutouts",
+     "ready": true,
+     "at": 2
     }
    ],
    "textOnly": false,
@@ -1626,17 +1771,20 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "Stress-strain curves for the tested materials",
-     "ready": false
+     "ready": true,
+     "vec": "14-stress-strain"
     },
     {
      "file": "02.jpg",
      "caption": "Force against displacement from the raw data",
-     "ready": false
+     "ready": true,
+     "vec": "14-force-displacement"
     },
     {
      "file": "03.jpg",
      "caption": "Young's modulus by the graphical method",
-     "ready": false
+     "ready": true,
+     "vec": "14-youngs-modulus"
     }
    ],
    "textOnly": false,
@@ -1679,24 +1827,38 @@ var SITE = /*DATA*/{
    "did": [],
    "images": [
     {
-     "file": "01.jpg",
-     "caption": "Car outline rebuilt from 100 harmonics",
-     "ready": false
+     "file": "03.jpg",
+     "caption": "Reconstruction at 1, 5, 10 and 100 harmonics",
+     "ready": true,
+     "vec": "15-harmonics"
     },
     {
      "file": "02.jpg",
      "caption": "Traced outline, about 280 points",
-     "ready": false
+     "ready": true,
+     "vec": "15-traced-outline",
+     "at": 2
     },
     {
-     "file": "03.jpg",
-     "caption": "Reconstruction at 1, 5, 10 and 100 harmonics",
-     "ready": false
+     "file": "vec-15-coordinates.jpg",
+     "caption": "x and y against time: traced points and the Fourier series",
+     "ready": true,
+     "vec": "15-coordinates",
+     "at": 2
     },
     {
      "file": "04.jpg",
      "caption": "Amplitude spectrum of the Fourier coefficients",
-     "ready": false
+     "ready": true,
+     "vec": "15-spectra",
+     "at": 4
+    },
+    {
+     "file": "vec-15-spectrum.jpg",
+     "caption": "Amplitude spectra of x(t) and y(t), cosine and sine terms",
+     "ready": true,
+     "vec": "15-spectrum",
+     "at": 4
     }
    ],
    "textOnly": false,
@@ -1731,17 +1893,20 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "Shell and tube layout sketch",
-     "ready": false
+     "ready": true,
+     "vec": "16-layout"
     },
     {
      "file": "02.jpg",
      "caption": "Temperature profile of kerosene and crude oil",
-     "ready": false
+     "ready": true,
+     "vec": "16-temperature-profile"
     },
     {
      "file": "03.jpg",
      "caption": "Results table: duty, LMTD, U and area",
-     "ready": false
+     "ready": true,
+     "vec": "16-results-table"
     }
    ],
    "textOnly": false,
@@ -1776,17 +1941,36 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "Schematic layout of the transmission system",
-     "ready": false
+     "ready": true,
+     "vec": "17-layout"
     },
     {
      "file": "02.jpg",
      "caption": "Belt drive with 800 mm and 200 mm pulleys",
-     "ready": false
+     "ready": true,
+     "vec": "17-belt-drive",
+     "at": 2
     },
     {
      "file": "03.jpg",
      "caption": "Gear and pinion, module 2.5 mm",
-     "ready": false
+     "ready": true,
+     "vec": "17-gears",
+     "at": 2
+    },
+    {
+     "file": "vec-17-shafts.jpg",
+     "caption": "Shaft design results: bending moment, torque and selected diameter",
+     "ready": true,
+     "vec": "17-shafts",
+     "at": 3
+    },
+    {
+     "file": "vec-17-compressor-bm.jpg",
+     "caption": "Bending moment in the compressor shaft, vertical and horizontal planes",
+     "ready": true,
+     "vec": "17-compressor-bm",
+     "at": 3
     }
    ],
    "textOnly": false,
@@ -1822,17 +2006,36 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "HAP model of the 4 rooms",
-     "ready": false
+     "ready": true,
+     "vec": "18-plan"
     },
     {
      "file": "02.jpg",
      "caption": "Cooling load before and after window coating",
-     "ready": false
+     "ready": true,
+     "vec": "18-cooling-load",
+     "at": 3
     },
     {
      "file": "03.jpg",
      "caption": "Annual operating cost, base against final",
-     "ready": false
+     "ready": true,
+     "vec": "18-annual-cost",
+     "at": 5
+    },
+    {
+     "file": "vec-18-room-data.jpg",
+     "caption": "Rooms and spaces data entered in HAP",
+     "ready": true,
+     "vec": "18-room-data",
+     "at": 1
+    },
+    {
+     "file": "vec-18-plan-dims.jpg",
+     "caption": "Apartment plan with dimensions, in inches",
+     "ready": true,
+     "vec": "18-plan-dims",
+     "at": 1
     }
    ],
    "textOnly": false,
@@ -1868,22 +2071,25 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "Weibull fit of Karachi wind speeds",
-     "ready": false
+     "ready": true,
+     "vec": "19-monthly-wind"
     },
     {
      "file": "02.jpg",
      "caption": "Wind rose for the site",
-     "ready": false
+     "ready": true
     },
     {
      "file": "03.jpg",
      "caption": "Turbine power curve",
-     "ready": false
+     "ready": true,
+     "vec": "19-power-curve"
     },
     {
      "file": "04.jpg",
      "caption": "Payback over the project life",
-     "ready": false
+     "ready": true,
+     "vec": "19-payback"
     }
    ],
    "textOnly": false,
@@ -1962,23 +2168,7 @@ var SITE = /*DATA*/{
      "short": false
     }
    ],
-   "images": [
-    {
-     "file": "02.jpg",
-     "caption": "Print quoting from a 3D print file",
-     "ready": false
-    },
-    {
-     "file": "03.jpg",
-     "caption": "Tolerance stack-up with pass or fail",
-     "ready": false
-    },
-    {
-     "file": "04.jpg",
-     "caption": "Pre-delivery checklist for a print file",
-     "ready": false
-    }
-   ],
+   "images": [],
    "workflow": {
     "steps": [
      {
@@ -2109,7 +2299,7 @@ var SITE = /*DATA*/{
     {
      "file": "01.jpg",
      "caption": "RISE landing page",
-     "ready": false
+     "ready": true
     }
    ],
    "link": "https://scyp101.github.io/rise-network/",
@@ -2267,6 +2457,18 @@ var SITE = /*DATA*/{
  },
  "TIMELINE": [
   {
+   "year": "2024 to Today",
+   "title": "Mechanical design engineer, contract",
+   "detail": "Remote contract role: product CAD, manufacturing drawings, FEA and 3D printed prototypes.",
+   "kind": "Work"
+  },
+  {
+   "year": "2021 to Today",
+   "title": "Mechanical design engineer, freelance",
+   "detail": "3D models, manufacturing drawings, prototypes and renders for small businesses and artists.",
+   "kind": "Work"
+  },
+  {
    "year": "Today",
    "title": "Manuscript in preparation",
    "detail": "A manuscript that builds on my final year project is in preparation with my supervisor.",
@@ -2277,12 +2479,6 @@ var SITE = /*DATA*/{
    "title": "Travel mug for a startup",
    "detail": "Designed 2 prototype mug variants with lid and handle mechanisms over 10 orders.",
    "kind": "Project"
-  },
-  {
-   "year": "2024 to 2026",
-   "title": "Mechanical design engineer, contract",
-   "detail": "Remote contract role: product CAD, manufacturing drawings, FEA and 3D printed prototypes.",
-   "kind": "Work"
   },
   {
    "year": "2025",
@@ -2536,6 +2732,58 @@ var SITE = /*DATA*/{
    "by": "Client review, United Kingdom, December 2024",
    "text": "Kamil Siddiqui and I have a fantastic working relationship. He exceeded my expectation. The quality and timeliness of his delivery is very fast. Gave Kamil excel sheets with data for force and displacement of poor quality and he turned them into something super professional with stress and strain graphs. Kamil totally understood what I needed and supplied it. I can't recommend him highly enough. Very happy with the end results! Will definitely use his services again in the future"
   }
- ]
+ ],
+ "BAKED": "D228"
 }/*END*/;
 if (typeof window !== 'undefined') window.SITE = SITE;
+/* D218/D219: AI tools page (projects/ai-tools.html). Source: _mockups/data-provided-ai-tools-v2-2026-12-13.md (confirmed by Kamil
+   2026-12-13). D219 regroups the same approved sentences into points, a side callout and small cards, as on the AI page.
+   Figures: images/ai-tools/<id>-light|dark.svg, inlined. */
+/* D220: the page becomes the Overnight builder page (Kamil: "these tools are part of a project called overnight builder ... the
+   overnight project page can also get its own description"). Page: projects/overnight-builder.html. The program description reuses
+   the approved overnight sentences (SITE.VAULT.overnight, data-provided-vault-and-ai-v2 section 9); the tool text is unchanged. */
+if (typeof window !== 'undefined') window.SITE.AI_TOOLS = {
+  slug: 'overnight-builder',
+  title: 'Autonomous Overnight Builds',   // D221: its own project (Kamil: 'display it as its own project'); name drafted, alternatives offered
+  headline: 'Fresh AI agents build one self-contained tool or report per run while I\'m offline.',
+  toolsTitle: 'Three of the builds',
+  toolsLead: 'Three of the tools I use, and what they do',
+  oldTitle: 'Tools I built with AI agents',
+  intro: 'These are three of the 20 tools and reports from my AI and Automation work. For each one I defined the problem, the rules and the tests, and AI agents wrote the code. Each image shows the tool\'s real output on its own built-in sample data.',
+  tools: [
+    { id: 'tolerance', name: 'Tolerance stack-up',
+      what: 'Takes a chain of dimensions with their tolerances and returns the worst-case and statistical range, with a pass or fail. It shows which tolerance to tighten first.',
+      points: ['Each dimension has a nominal size, a tolerance that can be equal or unequal on either side, and a direction: it opens or closes the gap.',
+        'The statistical range uses the root sum of squares at 3, 4 or 6 sigma, and the tool also reports Cpk and the expected defect rate.',
+        '43 tests check its maths against hand calculations.', 'It is one HTML file that runs offline.'],
+      readTitle: 'How to read it',
+      read: [['Worst case passes', 'Any set of parts in tolerance will fit.'], ['Only the statistical range passes', 'The parts fit in practice but not in every case, so the process needs control.']],
+      caption: 'Tolerance stack-up on the tool\'s sample bearing housing: worst case fails, statistical range passes',
+      note: ['The decision stays mine', 'The tool and its numbers help me check a design. They do not make the call: the final design decision is mine, and it depends on each project.'] },
+    { id: 'predelivery', name: 'Pre-delivery check',
+      what: 'A checklist for 3D models, drawings, print files and renders that catches errors before work goes to a client, such as wrong units, thin walls or a broken mesh.',
+      points: ['Each type of file has its own list.', 'Some checks run from the details I enter, such as the model size against the printer\'s build volume; the rest are one-click confirmations.',
+        'It lists the fixes and writes a sign-off report.', '29 tests cover its rules.'],
+      readTitle: 'How it decides',
+      read: [['Score out of 100', 'Blockers count 3, warnings 2 and notes 1.'], ['Blocked', 'Any open blocker stops the delivery.'], ['Its limit', 'It checks that a delivery is complete and consistent, not that the design is right.']],
+      caption: 'Pre-delivery check on the tool\'s sample 3D print file: blocked by 2 open issues, score 61 of 100' },
+    { id: 'baseline', name: 'Health baseline reader',
+      what: 'Reads my fitness band data, checks it against my own normal range, and flags when my resting heart rate, heart rate variability or sleep drifts.',
+      points: ['It pulls the last 90 days through Garmin\'s official personal data connection, so I never type a number.',
+        'It cleans the data first: days the band was off, sleep entered by hand and the day still being recorded are left out.', 'It stores nothing.',
+        'Its rules come from an earlier sourced report I had built on which wearable readings are worth acting on.', '52 tests cover the rules and the data connection.'],
+      readTitle: 'How it decides',
+      read: [['My normal range', 'The average of my most recent 28 valid nights, plus or minus one standard deviation.'], ['A change', 'This week\'s average moves outside that range in the wrong direction, or sleep drops by 30 minutes or more.'], ['Its limit', 'It gives decision support, not a diagnosis.']],
+      caption: 'Health baseline reader on invented sample data: resting heart rate and HRV both outside the usual range',
+      note: ['Sample data', 'For privacy, this image uses the invented sample data that comes with the tool instead of my own health data.'] }
+  ]
+};
+
+/* D221: the overnight build program is its own project in Personal projects (3 projects), placed after AI and Automation so it
+   is in the home list and the previous/next sequence. Every sentence comes from SITE.VAULT.overnight and SITE.AI_TOOLS. */
+if (typeof window !== 'undefined') (function () {
+  var S = window.SITE, T = S.AI_TOOLS, O = S.VAULT.overnight, P = S.PROJECTS, i = P.findIndex(function (p) { return p.slug === 'ai-and-automation'; });
+  P.splice(i + 1, 0, { slug: T.slug, title: T.title, tag: 'Personal, AI-built tools', year: '2026', group: 'personal', kind: 'personal', client: 'Own project',
+    headline: O.what, problem: O.wake + ' ' + O.count, page: 'tools',
+    images: [{ file: 'tolerance', vec: 'tolerance', dir: 'ai-tools', ready: true, caption: T.tools[0].caption }] });
+})();

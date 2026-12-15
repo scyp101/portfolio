@@ -30,8 +30,9 @@
     decoders.forEach((n) => io.observe(n));
   }
 
-  /* crosshair cursor */
-  if (fine && !reduce) {
+  /* crosshair cursor: off for now (D225, Kamil 2026-12-14 "remove the crosshair icon from the mouse for now"); set XH = true to bring it back */
+  const XH = false;
+  if (XH && fine && !reduce) {
     const xh = document.createElement('div'); xh.className = 'xh'; xh.innerHTML = '<i></i>'; xh.setAttribute('aria-hidden', 'true'); document.body.append(xh);
     let x = -100, y = -100, cx = x, cy = y;
     addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; xh.classList.add('on'); xh.classList.toggle('hot', !!e.target.closest('a, button, select, input, textarea, canvas, .plist a')); });
@@ -50,9 +51,13 @@
     new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches?.('.pill')) mag(n); n.querySelectorAll?.('.pill').forEach(mag); } }))).observe(document.body, { childList: true, subtree: true });
   }
 
-  /* scan line on the home preview image whenever it changes */
+  /* D220: wipe on the home preview image whenever it changes (replaces the old scan line); removed when done */
   const panel = document.getElementById('panel');
-  if (panel && !reduce) new MutationObserver(() => { const img = panel.querySelector('.img'); if (img) img.classList.add('scan'); }).observe(panel, { childList: true });
+  /* D226: off (Kamil 2026-12-14, "get rid of this project image animation as well"); set WIPE = true to bring it back */
+  const WIPE = false;
+  if (WIPE && panel && !reduce) new MutationObserver(() => { const img = panel.querySelector('.img'); if (!img || img.querySelector('.pv-wipe')) return;
+    const w = document.createElement('span'); w.className = 'pv-wipe'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<b></b>'; img.append(w);
+    setTimeout(() => w.remove(), 900); }).observe(panel, { childList: true });
 
   /* copy-email button: <div data-copy-email="address"></div> */
   document.querySelectorAll('[data-copy-email]').forEach((host) => {
@@ -75,4 +80,19 @@
       clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('done'); decode(lab, 'Copy email', 380); }, 2600);
     });
   });
+})();
+
+/* D181 (from sample D179, kept by Kamil): long reviews stop on the last whole line that fits, and only that line fades.
+   The clamp height is in the blockquote's em while the text is sized on its paragraphs, so a fixed height cut mid-line. */
+(() => {
+  const cut = () => document.querySelectorAll('.rv:not(.open) .rv-clamp').forEach((bq) => {
+    bq.style.removeProperty('--cut'); delete bq.dataset.lh;
+    const lim = bq.clientHeight, top = bq.getBoundingClientRect().top, rg = document.createRange(); rg.selectNodeContents(bq);
+    const lines = [...rg.getClientRects()].map((r) => [r.top - top, r.bottom - top]).filter((r) => r[1] - r[0] > 4);
+    const fit = lines.filter((r) => r[1] <= lim + .5); if (!fit.length || fit.length === lines.length) return;
+    const last = fit.reduce((m, r) => (r[1] > m[1] ? r : m));
+    bq.style.setProperty('--cut', Math.ceil(last[1]) + 'px'); bq.style.setProperty('--lh', Math.ceil(last[1] - last[0]) + 'px'); bq.dataset.lh = '1';
+  });
+  const go = () => { cut(); document.fonts && document.fonts.ready.then(cut); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(cut, 120); }); };
+  if (document.readyState === 'complete') setTimeout(go, 200); else addEventListener('load', () => setTimeout(go, 200));
 })();

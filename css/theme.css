@@ -1,0 +1,410 @@
+/* v1.3.0 build (D221): pruned to the locked look (M, stress field). Source: _versions/v1.3.0-theme-round21/css/theme.css */
+/* v1.3.0 theme layer (D163, D165). Loaded after site.css. Light is the default; dark is the original look.
+   Light palette (round 2): cool neutral greys instead of warm cream, near-black ink with a cool cast, one red.
+   Red #C81E15 so small red text passes WCAG AA on the light ground. */
+:root { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #F3F4F6; --ink-2: #E7E9ED; --ink-3: #D8DBE1; --ink-deep: #ECEEF1;
+  --paper: #0F1114; --paper-2: #2A2E35; --paper-3: #000;
+  --mute-pap: #565D68;
+  --red-hot: #C81E15; --red: #C81E15;
+  --pap-rgb: 15, 17, 20; --ink-rgb: 243, 244, 246; --ink0-rgb: 255, 255, 255;
+  --stroke: rgba(15, 17, 20, .14); --line-pap: rgba(15, 17, 20, .12);
+}
+/* original dark tokens, re-used wherever a light page keeps a dark or red block */
+:root[data-theme="light"] .on-red, :root[data-theme="light"] body.red-page[data-page="contact"] main, /* D220: contact is a white page now */ :root[data-theme="light"] .tl, :root[data-theme="light"] .nav8.on-red-page, :root[data-theme="light"] .keep-dark {
+  --ink: #14110F; --ink-2: #211D1A; --ink-3: #2E2925; --ink-deep: #120e0d; --paper: #F2EEE5; --paper-2: #EAE4D6; --mute-pap: #9C948A;
+  --red-hot: #FF3B2A; --red: #D8261D;
+  --pap-rgb: 242, 238, 229; --ink-rgb: 20, 17, 15; --ink0-rgb: 14, 11, 10; --stroke: rgba(242, 238, 229, .24); --line-pap: rgba(242, 238, 229, .22);
+}
+/* suggestion 2 fix, both themes: the timeline red is a touch brighter so its small plum text reads at 4.7:1 (was 3.5:1) */
+.tl { --red: #EC4033; }
+:root[data-theme="light"] .tl { --red: #EC4033; }
+/* light globe: white sphere, graphite dot land, red routes, a soft grey shadow instead of the red bloom */
+:root[data-theme="light"] .h6-globe canvas, :root[data-theme="light"] .h7-globe canvas {
+  --g-accent: #C81E15; --g-line: #1B1F26; --g-sphere: #E7E9ED; --g-land: #D8DBE1;
+  --g-sph1: #FFFFFF; --g-sph2: #EEF0F3; --g-sph3: #D5DAE1; --g-label: #FFFFFF;
+  --g-halo: 15,17,20; --g-halo2: 15,17,20; --g-hi: 255,255,255; --g-cool-rgb: 200,30,21; --g-halo-a: .32;
+  --g-rim: #E0463A; --g-rim2: 200,30,21; --g-cool: #9AA3AF;
+}
+:root[data-theme="light"] .h7::before { opacity: 0; }
+/* the grain reads as dirt on a light ground: lighter touch */
+:root[data-theme="light"] ::selection { background: #C81E15; color: #fff; }
+/* toggle */
+.nav8 .theme-tg { flex: none; }
+.theme-tg { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: 8px; border-radius: 50%; border: 1px solid var(--stroke); background: transparent; color: var(--paper); cursor: pointer; transition: border-color .2s, transform .2s var(--e); }
+/* D237: at phone widths the header ran 7 to 13 px past the screen on About and Contact (the current link is wider); tighter gaps, same 44 px targets */
+@media (max-width: 420px) { :root .nav8 { gap: 10px; padding-left: 12px; padding-right: 12px; } :root .nav8 .links { gap: 8px; } :root .theme-tg { margin-right: 0; } }
+.theme-tg:hover { border-color: var(--red-hot); }
+.theme-tg:active { transform: scale(.94); }
+.theme-tg:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+.theme-tg svg { width: 18px; height: 18px; }
+.theme-tg .sun { display: none; }
+:root[data-theme="light"] .theme-tg .sun { display: block; }
+:root[data-theme="light"] .theme-tg .moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-tg { transition: none; }
+}
+/* light page ground: cool grey with a faint red glow and a fine dot grid, so it is never a flat white */
+/* D177: the contact page keeps its red header in light mode too (the rule above was turning it dark, hiding the plum text) */
+:root[data-theme="light"] .nav8.on-red-page { color: var(--plum); }
+:root[data-theme="light"] .rv-clamp::after { background: linear-gradient(transparent, var(--ink)); }
+:root[data-theme="light"] .flow > li::before { box-shadow: 0 0 0 4px var(--ink); }
+:root[data-theme="light"] .flow > li.step-opt::before { background: var(--ink); }
+:root[data-theme="light"] .flow .loop em { background: var(--ink); }
+@media (max-width: 420px) {
+  .nav8 { gap: var(--s3); }
+  .nav8 .links { gap: 10px; }
+  .theme-tg { margin-right: 0; }
+}
+/* suggestion 2 fix, both themes: white labels on red buttons (5.0:1 on the dark-mode red, 5.6:1 on the light-mode red; cream was 4.3:1) */
+.pill.red .pill-label, .pill.red .pill-arrow, :root[data-theme="light"] .stages i.on em { color: #fff; }
+/* ===== D177 audit fixes (both modes; colour values only where a mode differs) ===== */
+/* timeline red a touch brighter: plum text on it 4.41:1 -> 4.69:1 (AA) */
+.tl, :root[data-theme="light"] .tl { --red: #EE4A3D; }
+/* contact page: small text on red can't reach 4.5:1 in plum (3.0 to 3.4:1); white reaches 5:1. Large words stay plum */
+body.red-page main :is(dt, dd, dd a, label, .clocksub, p, input, select, textarea), .nav8.on-red-page :is(.brand, .links a, .clock, .pill-label, .pill-arrow) { color: #FFFFFF; }
+.nav8.on-red-page :is(.pill-label, .pill-arrow) { border-color: #FFFFFF; }
+body.red-page main .clockbig { color: var(--plum); }
+/* large display text: plum passes at this size */
+body.red-page main :is(input, textarea)::placeholder { color: rgba(255, 255, 255, .78); }
+.nav8.on-red-page .links a[aria-current="page"] { color: #FFFFFF; text-decoration: underline; text-underline-offset: 6px; }
+.ft7-base a { min-height: 44px; display: inline-flex; align-items: center; }
+/* tap targets: Read more to 44px; short nav words get a 44px-wide hit area; footer links fill their 28px row (AA 24px, spacing kept as Kamil asked) */
+.rv-more { min-height: 44px; }
+.nav8 .links a { min-width: 44px; justify-content: center; }
+.ft7-grid li > a { align-self: stretch; display: inline-flex; align-items: center; }
+/* ===== D181 AI page connectors: one solid SVG layer per chart (js/art-links.js), comet data on every arrow ===== */
+.art .fr > svg.links { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.art svg.links .ln { fill: none; stroke: var(--red-hot); stroke-width: 1.5; opacity: .8; stroke-linejoin: round; }
+.art svg.links .hd { fill: var(--red-hot); transform-box: fill-box; transform-origin: 50% 50%; }
+.art svg.links .cm { fill: none; stroke: var(--red-hot); stroke-linecap: round; }
+.art svg.links .mk { fill: rgb(var(--ink0-rgb)); stroke: var(--red-hot); stroke-width: 1.5; }
+.art svg.links .mkd { fill: var(--red-hot); }
+/* the old CSS arrows give way to the SVG; their labels and spacing stay */
+.art.linked .ar .tr::before, .art.linked .ar .tr svg, .art.linked .ar .tr i, .art.linked .cin svg, .art.linked .cin .chead { visibility: hidden; }
+.art.linked .rail::before, .art.linked .rail::after, .art.linked .st::before { content: none; display: none; }
+.art .rail { counter-reset: st; }
+.art .rail .st { counter-increment: st; }
+.art.linked .st > b::before { content: counter(st, decimal-leading-zero); display: block; margin-bottom: 4px; font-family: var(--font-display); font-weight: 400; font-size: 10px; letter-spacing: .16em; color: var(--red-hot); }
+.art.linked .ma .fan::before, .art.linked .ma .fan::after, .art.linked .ma .w::before { display: none; }
+@media (max-width: 699px) {
+  .art.linked .ma .workers { column-gap: 56px; row-gap: var(--s4); }
+}
+/* phone and tablet: vertical arrows carry their label beside the line, never across it */
+@media (max-width: 1279px) {
+  .art.linked .rw .ar, .art.linked .lp .ar, .art.linked .ar.mdown { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); align-items: center; column-gap: 10px; }
+  .art.linked .ar .lb { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; order: 0; }
+  .art.linked .ar .tr { grid-column: 2; grid-row: 1; }
+  .art.linked .lp .ar .lb { order: 0; }
+}
+/* ===== D181 site-pass fixes kept by Kamil (samples D179) ===== */
+/* section tags: hairline tag with a red dot (was a grey lozenge with a full stop) */
+.dot { background: transparent; box-shadow: inset 0 0 0 1px rgba(var(--pap-rgb), .22); border-radius: 30px; }
+.dot .mk { width: 24px; font-size: 0; display: grid; place-items: center; }
+.dot .mk::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.dot .lb > span { padding-right: 12px; }
+/* review cards cut on a whole line (height set by js/fx.js from the real line boxes) */
+.rv:not(.open) .rv-clamp[data-lh] { max-height: var(--cut); -webkit-mask-image: linear-gradient(#000 calc(100% - var(--lh)), rgba(0,0,0,.25)); mask-image: linear-gradient(#000 calc(100% - var(--lh)), rgba(0,0,0,.25)); }
+/* copy email: pill label and a round red icon, like the other buttons; corner marks only on hover */
+.copy { gap: 0; }
+.copy .ico { border-radius: 50%; width: 44px; height: 44px; order: 2; margin-left: 2px; }
+.copy .lab { border: 1px solid var(--stroke); border-radius: 35px; background: transparent; min-width: 0; padding: 0 22px; letter-spacing: .1em; }
+.copy .lab::before { border-radius: 35px; }
+.copy:hover .lab, .copy.done .lab { color: #fff; }
+.copy .br { opacity: 0; transition: opacity .2s, transform .35s var(--e), border-color .2s; }
+.copy:hover .br { opacity: 1; }
+/* ===== D182 dark mode = the light design in dark colours (Kamil: between modes only colours and contrast change; animation,
+   fonts and styles stay identical). Light is the reference: flat page, stress field, no grain, no hero starfield, same globe
+   and footer plate. Dark keeps the site's warm ink and paper, and the bright signal red for contrast on dark. ===== */
+:root[data-theme="dark"] {
+  --sf-line: 242,238,229; --sf-line-a: .07; --sf-major-a: .13; --sf-hot: 255,59,42; --sf-hot-a: .62; --sf-mist-a: .12;
+  --sf-bands: 40,16,14 | 74,22,18 | 120,30,22 | 180,40,30 | 255,59,42; --sf-band-a: .3; --sf-plate: 22,18,16;
+}
+:root[data-theme="dark"] body:not(.red-page) { background: #120F0E; }
+:root[data-theme="dark"] body.red-page { --sf-line: 55,10,13; --sf-line-a: .13; --sf-major-a: .22; --sf-hot: 242,238,229; --sf-hot-a: .55; --sf-mist-a: .10; }
+:root[data-theme="dark"] body::before, :root[data-theme="dark"] body::after { opacity: 0; }
+:root[data-theme="dark"] .h7::before { opacity: 0; }
+:root[data-theme="dark"] .h7-globe { isolation: isolate; }
+:root[data-theme="dark"] body:not(.red-page) .ft7 { background: linear-gradient(180deg, rgba(var(--sf-plate), 0) 0, rgba(var(--sf-plate), .95) 260px); }
+/* globe: the light globe's structure (sunflower dots, real night side, clean labels) in dark colours */
+:root[data-theme="dark"] .h7-globe canvas { --g-accent: #FF3B2A; --g-line: #E9E3D7; --g-sph1: #2A2421; --g-sph2: #1C1816; --g-sph3: #0E0B0A; --g-label: #120F0E;
+  --g-halo: 255,59,42; --g-halo2: 216,38,29; --g-hi: 255,150,120; --g-cool-rgb: 255,90,70; --g-halo-a: .55; --g-rim: #FF5A47; --g-rim2: 226,48,36; --g-cool: #FF7A5C;
+  --g-night: 0,0,0; --g-night-a: .32; --g-text: #F2EEE5; }
+/* D182 dark: the filled stage bars on chart 2 are the bright dark-mode red; their 10px numbers switch to dark ink (about 5.4:1, was paper at 3.06:1) */
+:root[data-theme="dark"] .art .stages i.on em { color: #120F0E; }
+/* D189: PORTFOLIO is 5.32 em wide (ink, incl. the O past its letter box) and was sized by the viewport, so from ~1440 px down its
+   own overflow:hidden (letter rise) shaved the O, and below ~400 px the floor size pushed it off. Size it by its column instead. */
+.h7-word { container-type: inline-size; }
+.h7-word .big { font-size: min(272px, 18.2cqi); }
+/* D189: "Ready when" overflowed at 320 px from its 3.4rem floor */
+.ready .big { font-size: max(2.8rem, min(12vw, 190px)); }
+/* D189: same scrollbar problem (vw counts the ~15 px Windows scrollbar): "Inquire" on Contact ran past its column on phones and
+   tablets, "Timeline" on About by 1 px. Inquire sized by its own column; both get a sliver of right padding so their own box holds the last letter. */
+.ct-head .big { font-size: min(330px, 20.5cqi); }
+.ct-head { container-type: inline-size; }
+.tl-head .big, .ct-head .big { padding-right: .06em; }
+/* the box hugs the letters: room for the last glyph's ink */
+/* D218/D219: AI tools page. Inline SVG figures, one per theme; layout pieces reuse the AI page (.ai-split, .ai-problem, .ai-rule). */
+.tool-sec .tool-name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -.02em; margin: var(--s2) 0 var(--s3); }
+.tool-sec .ai-problem p { max-width: 40ch; }
+@media (min-width: 1100px) {
+  .tool-rules.n2 { grid-template-columns: repeat(2, 1fr); }
+  .tool-rules.n3 { grid-template-columns: repeat(3, 1fr); }
+}
+.tool-fig { margin: var(--s6) 0 0; }
+.tool-art svg { display: block; width: 100%; height: auto; }
+:root[data-theme="dark"] .tool-art .th-light, :root:not([data-theme="dark"]) .tool-art .th-dark { display: none; }
+.tool-fig figcaption { margin-top: var(--s3); }
+.tool-sec .tool-note { margin-top: var(--s5); }
+.tool-sec .tool-note p { max-width: 60ch; }
+@media (max-width: 699px) {
+  .tool-sec, .tool-fig { min-width: 0; max-width: 100%; }
+  .tool-art { width: 100%; max-width: calc(100vw - 2 * var(--s5)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tool-art svg { min-width: 820px; }
+}
+/* ===== D220 site pass (Kamil 2026-12-13) ===== */
+/* 1 header: see-through, so the page shows under it (was 88 % solid white, 78 % solid red). Red header kept darker so its
+   white 14 px text stays at AA (about 4.9:1) with the white page behind it. */
+.nav8, :root[data-theme="light"] .nav8, :root[data-theme="dark"] .nav8 { box-shadow: inset 0 -1px 0 rgba(var(--pap-rgb), .08); }
+:root[data-theme="light"] .nav8.on-red-page, :root[data-theme="dark"] .nav8.on-red-page, .nav8.on-red-page { background: rgba(163, 20, 13, .68); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .14); }
+/* D220b: Kamil, still solid at .86. Darker base keeps white 14 px text near 4.4:1 over white */
+/* 2 prev / next and other link blocks: hovering anywhere on the block drives its button; Previous has the back arrow */
+@media (hover: hover) and (pointer: fine) {
+  .pn7 a:hover .pill .pill-label, .pn7 a:hover .pill .pill-arrow { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .pn7 a:hover .pill.int:not(.back) .pill-arrow i:first-child { transform: translateX(105%); }
+  .pn7 a:hover .pill.back .pill-arrow i:first-child { transform: translateX(-105%); }
+  .pn7 a:hover .pill .pill-arrow i + i { transform: none; }
+  .pn7 a:hover .t { color: var(--red-hot); }
+}
+/* 3 footer links: the hover arrow is an SVG shape centred on the word (was a font glyph pinned to the top of a taller row) */
+.px::before { content: ""; top: 50%; right: calc(100% + 2px); width: .78em; height: .78em; transform: translateY(-50%); background: var(--red-hot);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8h10.5M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8h10.5M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* 4 contact: a white page like the others (the red header stays) */
+.ct-page .ct-head .big { color: var(--plum); }
+/* D220b: Kamil, back to the dark red it had on the red page */
+:root[data-theme="dark"] .ct-page .ct-head .big { color: var(--red-hot); } /* D239: same signal red as the clock (was #D8261D) */
+/* plum would vanish on the dark ground */
+.ct-page .ct-head .arr { color: var(--red-hot); display: inline-flex; align-items: flex-end; }
+.ct-page .ct-head .arr svg { width: .6em; height: .6em; display: block; margin-bottom: .06em; }
+.ct-page .ct-info dt, .ct-page .fld label { color: var(--mute-pap); }
+.ct-page .ct-info dd, .ct-page .ct-info dd.clockbig { color: var(--paper); }
+.ct-page .ct-info dd a { color: var(--paper); border-bottom: 1px solid var(--red-hot); }
+.ct-page .ct-info dd a:hover { color: var(--red-hot); border-color: var(--red-hot); }
+.ct-page .ct-info .clocksub { color: var(--mute-pap); }
+.ct-page .li-link { display: inline-flex; align-items: center; gap: 8px; }
+.ct-page .li-link svg { transition: transform var(--hov) var(--e); }
+.ct-page .li-link:hover svg { transform: translateX(3px); }
+.ct-page .fld input, .ct-page .fld select, .ct-page .fld textarea { border-bottom-color: rgba(var(--pap-rgb), .35); color: var(--paper); }
+:root[data-theme="light"] .ct-page .fld :is(input, select, textarea) { color-scheme: light; }
+.ct-page .fld input:focus, .ct-page .fld select:focus, .ct-page .fld textarea:focus { border-bottom: 2px solid var(--red-hot); }
+.ct-page .fld input::placeholder, .ct-page .fld textarea::placeholder, .ct-page .fld select:invalid { color: var(--mute-pap); }
+.ct-page .fld select { background: linear-gradient(45deg, transparent 50%, var(--paper) 50%) calc(100% - 14px) 50% / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--paper) 50%) calc(100% - 7px) 50% / 7px 7px no-repeat; }
+.ct-page .fld select option { background: rgb(var(--ink0-rgb)); color: var(--paper); }
+.ct-page .fld .err { color: var(--red-hot); }
+.ct-page .fld.bad :is(input, select, textarea) { border-bottom-color: var(--red-hot); }
+.ct-page .fld input:-webkit-autofill, .ct-page .fld textarea:-webkit-autofill { -webkit-text-fill-color: var(--paper); caret-color: var(--paper); }
+.ct-page .ct-state { border-left-color: var(--red-hot); background: rgba(200, 30, 21, .06); }
+.ct-page .ct-state b { color: var(--paper); }
+/* 5 home preview card: new image change. A wipe uncovers the new picture behind a red hairline (transform and opacity only);
+   replaces the old scan bar, which the crop-mark rule squeezed into a 14 px red smear on the card's left edge. */
+.panel6 .img { animation: none; }
+.panel6 .img.scan { overflow: visible; }
+.panel6 .img.scan::after { content: none; }
+.pv-wipe { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.pv-wipe b { position: absolute; inset: 0; animation: pv-line .75s cubic-bezier(.65, 0, .25, 1) both; }
+.pv-wipe b::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--red-hot); }
+.pv-wipe b::after { content: ""; position: absolute; left: -40px; top: 0; bottom: 0; width: 40px; background: linear-gradient(90deg, rgba(200, 30, 21, 0), rgba(200, 30, 21, .12)); }
+@keyframes pv-line { 0% { transform: translateX(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+/* the picture is uncovered behind the line (clip, so the page lines around the card stay visible), settling from a slight zoom */
+.panel6 .img > img, .panel6 .img > video, .panel6 .img.vec-fig > div { animation: pv-img .75s cubic-bezier(.65, 0, .25, 1) both; }
+@keyframes pv-img { from { clip-path: inset(0 100% 0 0); transform: scale(1.03); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pv-wipe { display: none; }
+  .panel6 .img > img, .panel6 .img > video, .panel6 .img.vec-fig > div { animation: none; }
+}
+/* 6 home list: the Overnight builder page as a line under AI and Automation */
+.plist a.sub { font-size: clamp(1rem, .9rem + .5vw, 1.3rem); padding: 2px 0 10px 28px; position: relative; color: var(--mute-pap); min-height: 44px; }
+.plist a.sub::before { content: ""; position: absolute; left: 6px; top: 2px; width: 12px; height: .75em; border: solid var(--stroke); border-width: 0 0 1px 1px; }
+.plist a.sub:hover { color: var(--red-hot); }
+/* 7 vector figures inlined by js/site.js (im.vec): both theme copies in the box, one shown */
+.vec-fig { position: relative; }
+.vec-fig > div { position: absolute; inset: 0; }
+.vec-fig svg { display: block; width: 100%; height: 100%; }
+:root[data-theme="dark"] .vec-fig .vec-light, :root:not([data-theme="dark"]) .vec-fig .vec-dark { display: none; }
+/* 8 the brand dot was red on the red contact header (almost invisible): white there */
+.nav8.on-red-page .brand::before { background: #FFFFFF; }
+/* ===== D221 (Kamil 2026-12-13): frontend-design pass on the header, the contact heading and the prev/next hover ===== */
+/* Header: one quiet bar on every page. Frosted paper at about 60 % with a light blur, so the stress lines stay visible
+   through it as soft lines (the 22 px blur of D220 smeared them away and read as solid). No red fill on Contact. */
+.nav8, :root[data-theme="light"] .nav8, :root[data-theme="dark"] .nav8 { -webkit-backdrop-filter: blur(6px) saturate(1.3); backdrop-filter: blur(6px) saturate(1.3); }
+:root[data-theme="light"] .nav8 { background: rgba(255, 255, 255, .6); box-shadow: inset 0 -1px 0 rgba(12, 13, 16, .08); }
+:root[data-theme="dark"] .nav8 { background: rgba(14, 11, 10, .56); box-shadow: inset 0 -1px 0 rgba(242, 238, 229, .08); }
+/* INQUIRE: oxblood, the deep end of the signal red family (was near-black plum #370A0D); the arrow stays signal red, so the
+   heading reads as two steps of one red. About 9:1 on white. Dark mode keeps the hot red. */
+:root[data-theme="light"] .ct-page .ct-head .big { color: var(--red-hot); } /* D239: Kamil "both signal red", matches the clock (was oxblood #8E120C) */
+/* Previous / next: the whole button travels the way it points on hover, the arrow then swaps in (D220 only swapped an arrow
+   for an identical arrow inside a still pill, which read as no movement). */
+.pn7 .pill { transition: translate .45s var(--e); }
+@media (hover: hover) and (pointer: fine) {
+  .pn7 a.next:hover .pill { translate: 10px 0; }
+  .pn7 a.prev:hover .pill { translate: -10px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pn7 .pill { transition: none; } }
+/* ===== D223 (Kamil 2026-12-14): verification fixes + the two direct asks ===== */
+/* Tap targets (audit, both themes): footer links were 28 px tall, now a 44 px box; the negative margin keeps the layout. */
+.ft7-grid .px { padding-block: 8px; margin-block: -8px; }
+/* "Message me on LinkedIn" was 30 to 39 px tall: the box grows upward to 44 px+, so the red underline does not move. */
+.ct-page .li-link { padding-top: 14px; margin-top: -14px; }
+/* Contact clock in colour (Kamil: "make the ... clock in color"). Signal red, mockup 1A; 1B oxblood is on the r23 page. */
+:root[data-theme="light"] .ct-page .ct-info dd.clockbig { color: #C81E15; }
+:root[data-theme="dark"] .ct-page .ct-info dd.clockbig { color: #FF3B2A; }
+/* ===== Round 23 picks (Kamil 2026-12-14, _mockups/r23-design-pass.html -> image-work/answers/r23-design-picks.json):
+   1A clock signal red (above), 2B prev/next, 3A red buttons charged, 4A outlined buttons go red, 5A Send message red,
+   6A form fields, 7B header dot, 8 list kept as now. ===== */
+/* 2B Previous / next: the arrow launches away from the label (gap 2 -> 22 px) along a red hairline, the pill shifts 10 px,
+   the arrow fills red. Replaces the 10 px of D221, which read as no movement ("its not moving anywhere"). */
+/* D225 (Kamil 2026-12-14: "the previous button goes way further back and the next project button almost doesnt even move"):
+   the gap change grew the pill from its anchored side (Previous outward, Next inward) and the magnetic pull added the cursor's
+   side on top, so the two moved by different amounts. Now nothing changes layout: both pills slide 8 px and both arrows a
+   further 18 px, the same distance each way, with the red hairline filling the opened gap. Magnet off for these two. */
+.pn7 .pill { transition: translate .5s var(--e); }
+.pn7 .pill.mag { transform: none; }
+.pn7 .pill-arrow { transition: translate .5s var(--e), background-color var(--hov) var(--e), color var(--hov) var(--e); }
+.pn7 .pill-label { position: relative; }
+.pn7 .pill-label::after { content: ""; position: absolute; top: 50%; width: 20px; height: 1px; background: var(--red-hot); transform: scaleX(0); transition: transform .5s var(--e); pointer-events: none; }
+.pn7 a.next .pill-label::after { left: calc(100% + 1px); transform-origin: 0 50%; }
+.pn7 a.prev .pill-label::after { right: calc(100% + 1px); transform-origin: 100% 50%; }
+@media (hover: hover) and (pointer: fine) {
+  .pn7 a.next:hover .pill { translate: 8px 0; }
+  .pn7 a.prev:hover .pill { translate: -8px 0; }
+  .pn7 a.next:hover .pill-arrow { translate: 18px 0; }
+  .pn7 a.prev:hover .pill-arrow { translate: -18px 0; }
+  .pn7 a:hover .pill .pill-arrow { background: var(--red-hot); border-color: var(--red-hot); color: #FFFFFF; }
+}
+/* 3A red buttons, "charged": on hover they stay red, brighten, and a soft red ring and glow come up (was: turned black / cream) */
+.pill.red .pill-label, .pill.red .pill-arrow { transition: background-color var(--hov) var(--e), border-color var(--hov) var(--e), box-shadow .35s var(--e); }
+@media (hover: hover) and (pointer: fine) {
+  .pill.red:hover .pill-label, .pill.red:hover .pill-arrow { background: #E3271C; border-color: #E3271C; color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(227, 39, 28, .16), 0 8px 22px -8px rgba(227, 39, 28, .75); }
+}
+.pill.red:focus-visible .pill-label, .pill.red:focus-visible .pill-arrow { background: #E3271C; border-color: #E3271C; color: #FFFFFF; box-shadow: 0 0 0 4px rgba(227, 39, 28, .3); }
+/* 4A outlined buttons: outline and text turn signal red, the arrow circle fills red */
+@media (hover: hover) and (pointer: fine) {
+  .pill:not(.red):hover .pill-label { background: transparent; color: var(--red-hot); border-color: var(--red-hot); }
+  .pill:not(.red):hover .pill-arrow { background: var(--red-hot); color: #FFFFFF; border-color: var(--red-hot); }
+}
+/* 5A Send message is the red primary button, with the same charged hover */
+#submit-slot .pill .pill-label, #submit-slot .pill .pill-arrow { background: var(--red-hot); border-color: var(--red-hot); color: #FFFFFF; }
+:root[data-theme="light"] #submit-slot .pill .pill-label, :root[data-theme="light"] #submit-slot .pill .pill-arrow { background: #C81E15; border-color: #C81E15; }
+@media (hover: hover) and (pointer: fine) {
+  #submit-slot .pill:hover .pill-label, #submit-slot .pill:hover .pill-arrow, :root[data-theme="light"] #submit-slot .pill:hover .pill-label, :root[data-theme="light"] #submit-slot .pill:hover .pill-arrow {
+    background: #E3271C; border-color: #E3271C; color: #FFFFFF; box-shadow: 0 0 0 4px rgba(227, 39, 28, .16), 0 8px 22px -8px rgba(227, 39, 28, .75); }
+}
+/* 6A form fields: a 2 px red line draws across from the left and the label turns red while the field is active */
+.ct-page .fld :is(input, textarea) { background-image: linear-gradient(var(--red-hot), var(--red-hot)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; transition: background-size .5s var(--e); }
+.ct-page .fld :is(input, textarea):focus { background-size: 100% 2px; border-bottom: 1px solid rgba(var(--pap-rgb), .35); outline: none; }
+.ct-page .fld label { transition: color var(--hov) var(--e); }
+.ct-page .fld:focus-within label { color: var(--red-hot); }
+/* 7B header: a small red dot before the page you are on (the same dot as beside the name) */
+.nav8 .links a[aria-current="page"] { gap: 7px; }
+.nav8 .links a[aria-current="page"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red-hot); }
+@media (prefers-reduced-motion: reduce) {
+  .pn7 .pill, .pn7 .pill-arrow, .pn7 .pill-label::after, .pill.red .pill-label, .pill.red .pill-arrow, .ct-page .fld :is(input, textarea) { transition: none; }
+}
+/* ===== D226 (Kamil 2026-12-14): render placeholder in the NDA / Contract style, click-to-enlarge figures ===== */
+/* Placeholder: the same hatched panel, icon and outlined word as the NDA and Contract covers ("so it doesnt look weird and out of place") */
+.img.is-ph { background: none; }
+.ph7.tcover { width: 100%; height: 100%; display: grid; align-content: end; gap: var(--s2); padding: var(--s5); background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(255, 59, 42, .2) 9px 10px), var(--ink-2); border: 1px solid var(--stroke); }
+.ph7.tcover b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 1.4rem + 2.4vw, 4rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--red-hot); text-transform: uppercase; }
+.ph7.tcover svg { width: 36px; height: 36px; color: var(--red-hot); }
+.ph7.tcover p { color: var(--paper-2); font-size: var(--text-sm); margin: 0; }
+.cover7 .ph7.tcover { gap: var(--s3); padding: var(--s6); }
+.cover7 .ph7.tcover b { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
+.cover7 .ph7.tcover svg { width: 44px; height: 44px; }
+/* Enlarge */
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 4px; }
+dialog.lb { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 4vw 20px; border: 0;
+  background: rgb(var(--ink-rgb)); color: var(--paper); display: none; grid-template-rows: 1fr auto; gap: 12px; }
+dialog.lb[open] { display: grid; }
+dialog.lb::backdrop { background: rgba(var(--ink-rgb), .6); }
+.lb-stage { display: grid; place-items: center; min-height: 0; overflow: auto; cursor: zoom-out; }
+.lb-stage img { max-width: 100%; max-height: calc(100dvh - 130px); width: auto; height: auto; object-fit: contain; cursor: default; }
+.lb-stage .lb-vec { position: relative; width: min(100%, calc((100dvh - 130px) * var(--ar, 1.5))); aspect-ratio: var(--ar, 1.5); height: auto; cursor: default; }
+.lb-stage .lb-vec.tool-art { aspect-ratio: auto; }
+.lb-stage .lb-vec.tool-art svg { min-width: 0; }
+.lb-cap { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--paper-2); }
+.lb-x { position: absolute; top: 8px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--stroke); border-radius: 50%; background: transparent; color: var(--paper); cursor: pointer; }
+.lb-x svg { width: 18px; height: 18px; }
+.lb-x:hover, .lb-x:focus-visible { border-color: var(--red-hot); color: var(--red-hot); }
+/* ===== D227 (Kamil 2026-12-14) ===== */
+/* Prev/next: no hairline between the arrow and the button ("lose the line thats popping up"); the arrow still travels. */
+.pn7 .pill-label::after { content: none; }
+/* Home preview: no left-to-right uncover ("lose the left to right animation on the home page images. or add something else").
+   A short crossfade instead: the new picture fades in over a quarter second, no movement. */
+.panel6 .img > img, .panel6 .img > video, .panel6 .img.vec-fig > div, .panel6 .pv-vault > * { animation: pv-fade .35s ease-out both; }
+@keyframes pv-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .panel6 .img > img, .panel6 .img > video, .panel6 .img.vec-fig > div, .panel6 .pv-vault > * { animation: none; } }
+/* Home preview for AI and Automation: the vault workflow chart in the card */
+.panel6 { min-width: 0; }
+.panel6 .pv-vault { margin-top: var(--s4); min-width: 0; overflow: hidden; display: grid; align-content: center; }
+.panel6 .pv-vault-in { width: 1100px; }
+/* Enlarge: the dialog never scrolls itself (its scrollbar covered the close button); only the stage scrolls, under the button */
+dialog.lb { box-sizing: border-box; overflow: hidden; }
+.lb-x { z-index: 2; background: rgb(var(--ink-rgb)); }
+
+/* D228: figures placed in the process text (im.at = step). One figure runs the text width; two or more sit 2 up from 768 px.
+   Same 4:3 frame, crop marks and enlarge-on-click as the Figures grid. */
+.infig { display: grid; gap: var(--s4); margin-top: var(--s3); max-width: 760px; }
+.infig figure { margin: 0; min-width: 0; }
+.infig .img { aspect-ratio: 4 / 3; }
+.infig figcaption { margin-top: var(--s2); }
+.sec7 ul li .infig { margin-bottom: var(--s3); }
+@media (min-width: 768px) { .infig.two { grid-template-columns: 1fr 1fr; max-width: 980px; } }
+
+/* ===== D229 (Kamil's review of round 25) ===== */
+/* Images show whole in every frame (was object-fit: cover, which cut the top and bottom of 4:3 pictures in the 16:9 cover:
+   mug, Arduino, pipe bending). Videos keep cover. */
+.img > img { object-fit: contain; }
+/* Enlarged view: the page's own scrollbar is hidden while it is open (it sat over the close button) */
+html.lb-open { overflow: hidden; }
+/* Previous / next: the label fills red on hover like the arrow (it filled black in light mode since D220) */
+@media (hover: hover) and (pointer: fine) {
+  .pn7 a:hover .pill .pill-label, .pn7 a:hover .pill .pill-arrow { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+}
+.pn7 .pill-label { transition: background-color var(--hov) var(--e), border-color var(--hov) var(--e), color var(--hov) var(--e); }
+/* Home AI card: the vault chart is scaled with a transform from its top-left corner, so its moving connectors line up */
+.panel6 .pv-vault { display: block; }
+.panel6 .pv-vault-in { transform-origin: 0 0; }
+/* the card must not size itself from the chart inside it; the chart is laid out at the AI page's own width (1328 px) */
+.panel6 .pv-vault { width: 100%; contain: inline-size; }
+.panel6 .pv-vault-in { width: 1328px; }
+/* ===== D231 (Kamil 2026-12-14): stress lines back in dark mode. The rule that shows the stress field in dark
+   (`:root[data-theme="dark"] .bgfx { display: block }`, round 20 / D182) was dropped with the header block in D223 (round 23),
+   so look.css hid the canvas in dark. Light and dark differ in colour and contrast only. ===== */
+html:root[data-theme="dark"] .bgfx { display: block; }   /* look.css loads after theme.css, so this needs the extra html */
+/* D231 (Kamil: "for all images move the captions to center the image"): figures fit inside their box (D229 contain),
+   so a left-aligned caption sat off the picture. Image captions centre under the image; review quotes keep their alignment. */
+.imgs7 figcaption, .infig figcaption, .paired figcaption, .tool-fig figcaption, .shots figcaption { text-align: center; }
+/* ===== D232 (Kamil 2026-12-14): "the All Projects button animation ... is moving too far to the left. apply the style that we
+   followed for the previous and next project on all icons". Every arrow button now moves like prev/next: no magnetic pull
+   (it followed the pointer up to 48 px, because the All projects box ran the full page width), the button nudges 8 px toward
+   its arrow and the arrow opens an 18 px gap. Hover colours are unchanged (round 23 picks). ===== */
+.pill.mag { transform: none; }
+.pill.back { width: max-content; align-self: flex-start; justify-self: start; }
+.pill { transition: translate .5s var(--e); }
+.pill.pill .pill-arrow.pill-arrow { transition: translate .5s var(--e), background-color var(--hov) var(--e), border-color var(--hov) var(--e), color var(--hov) var(--e), box-shadow .35s var(--e); }
+@media (hover: hover) and (pointer: fine) {
+  a.pill:not(.back):hover, button.pill:not(.back):hover { translate: 8px 0; }
+  a.pill.back:hover { translate: -8px 0; }
+  a.pill:not(.back):hover .pill-arrow, button.pill:not(.back):hover .pill-arrow { translate: 18px 0; }
+  a.pill.back:hover .pill-arrow { translate: -18px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pill, .pill.pill .pill-arrow.pill-arrow { transition: none; } }
+/* D232: a wide step figure spans both columns (mug colour range under the two carrying case renders) */
+.infig.two figure.wide { grid-column: 1 / -1; }
+.infig.two figure.solo { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--s4) / 2); }   /* D238 */
+.infig figure.wide .img { aspect-ratio: 16 / 9; }

@@ -1,0 +1,54 @@
+/* v1.3.0 build (D221): pruned to the locked look (M, stress field). Source: _versions/v1.3.0-theme-round21/css/looks.css */
+/* ---------- page colours (light samples) ---------- */
+/* ---------- dark blocks on a light page: the hero, the header over it, the credentials banner, the footer ---------- */
+/* the dark-mode hero: deep ink with the red glow top right and plum lower left */
+/* the grid carries into the hero in cream, fading out towards the bottom */
+/* original globe on the dark hero */
+/* banner: same dark ground as the hero, edge to edge (border-image paints past the content box) */
+:root[data-theme="light"] footer.band-dark { border-image: none; background:
+    radial-gradient(60vw 40vw at 100% 100%, rgba(216, 38, 29, .16), transparent 70%), linear-gradient(180deg, #15110F, #110D0C); }
+/* header: transparent over the hero, then the page colour */
+/* ---------- I: viewports (pure white, grid only where the headline sits) ---------- */
+/* the viewport: grid field + registration corners */
+/* ---------- H: dark mode with the engineering grid ---------- */
+/* ---------- dev switcher (not shipped) ---------- */
+/* I: frames sit just outside the content column, not at the screen edge; the banner's frame stays inside the banner */
+/* the cover image already carries crop marks */
+/* ---------- I: hero-to-page transitions (D168), ?tr=fade | sheet ---------- */
+/* fade: the dark hero runs on and dissolves into the white page through neutral greys */
+/* sheet: the white page rises into the hero as a drawing sheet with 45-degree chamfered shoulders */
+/* =================== round 4 (D169): all white, hero included; no grid; colour and effects only =================== */
+:root[data-theme="light"] { --ink: #FFFFFF; --ink-2: #F4F5F7; --ink-3: #E6E8EC; --ink-deep: #F4F5F7; --ink-rgb: 255, 255, 255; --ink0-rgb: 255, 255, 255;
+  --paper: #0C0D10; --mute-pap: #5B6270; --stroke: rgba(12, 13, 16, .12); --line-pap: rgba(12, 13, 16, .10); }
+:root[data-theme="light"] body:not(.red-page) { background: #FFFFFF; }
+:root[data-theme="light"] body::before, :root[data-theme="light"] body::after { opacity: 0; }
+:root[data-theme="light"] .h7-globe { isolation: isolate; }
+/* ---- J  Linework: the page as a technical drawing. Globe drawn as a clean white sphere with a red outline;
+        red centre lines (long dash, dot) cross at the globe centre; the credentials block is ruled top and bottom ---- */
+/* ---- K  Mist: soft colour fields drift slowly behind the hero, the credentials and the closing call; the globe glows ---- */
+@keyframes mist { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.06); } }
+/* ---- L  Raised: soft depth on white. A faint red spotlight follows the pointer in the hero; the globe floats over its own
+        shadow; reviews and the credentials block sit on raised white panels ---- */
+/* =================== round 5 (D175): white page + site-wide red pointer mist + red-glow globe, no cards.
+   The background itself is drawn from the subject (js/bgfx.js): M stress field, N streamlines, O Jansen linkage =================== */
+:root[data-theme="light"] .h7-globe canvas { --g-accent: #D2231A; --g-line: #2A2E35; --g-sph1: #FFFFFF; --g-sph2: #F4F5F7; --g-sph3: #DDE1E7; --g-label: #FFFFFF;
+  --g-halo: 226,48,36; --g-halo2: 226,48,36; --g-hi: 255,255,255; --g-cool-rgb: 74,114,255; --g-halo-a: .55; --g-rim: #E0463A; --g-rim2: 210,35,26; --g-cool: #6F8CFF;
+  --g-night: 12,13,16; --g-night-a: .06; --g-text: #1B1F26; }
+.bgfx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+:root[data-theme="dark"] .bgfx { display: none; }
+/* ---- D176: stress-field colour tokens (js/stressfield.js reads these; dark mode will redefine only these values) ---- */
+:root[data-theme="light"] { --sf-line: 12,13,16; --sf-line-a: .085; --sf-major-a: .16; --sf-hot: 210,35,26; --sf-hot-a: .5; --sf-mist-a: .075;
+  --sf-bands: 250,236,234 | 246,210,205 | 240,170,160 | 229,112,98 | 210,35,26; --sf-band-a: .3; --sf-plate: 244,245,247; }
+/* D177: on the red contact page the field is drawn in plum, the hot spot and mist in warm paper */
+:root[data-theme="light"] body.red-page { --sf-line: 55,10,13; --sf-line-a: .13; --sf-major-a: .22; --sf-hot: 242,238,229; --sf-hot-a: .55; --sf-mist-a: .10; }
+/* D177: the close of each page into the footer. Layout rules apply in both modes (only colours differ by mode).
+   The home "Ready when you are" call keeps its own buttons, so the footer drops its duplicate pair there; more room before
+   the footer; the footer opens with the site's red section hatch instead of a hairline and settles on a soft base plate
+   that fades in, so the field lines quieten under it */
+:root .ready { padding-bottom: var(--s9); }
+:root body:has(.ready) .ft7 .cta { display: none; }
+:root .ft7 { position: relative; border-top: 0; padding-top: calc(var(--s7) + 12px); }
+:root .ft7::before { content: ""; position: absolute; top: 0; height: 12px; pointer-events: none;
+  left: max(var(--gutter), calc((100vw - 1560px) / 2 + var(--gutter))); right: max(var(--gutter), calc((100vw - 1560px) / 2 + var(--gutter)));
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 59, 42, .55) 6px 7px); border-top: 1px solid rgba(255, 59, 42, .35); border-bottom: 1px solid rgba(255, 59, 42, .35); }
+:root[data-theme="light"] body:not(.red-page) .ft7 { background: linear-gradient(180deg, rgba(var(--sf-plate), 0) 0, rgba(var(--sf-plate), .9) 260px); }

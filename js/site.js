@@ -32,17 +32,24 @@
     a.querySelector('.pill-label').textContent = label;
     return a;
   }
-  const pillSpan = (label, extra) => { const a = pill(label, '#', 'int', extra); const s = el('span', a.className); s.innerHTML = a.innerHTML; s.setAttribute('aria-hidden', 'true'); return s; };
+  const pillSpan = (label, extra, kind = 'int') => { const a = pill(label, '#', kind, extra); const s = el('span', a.className); s.innerHTML = a.innerHTML; s.setAttribute('aria-hidden', 'true'); return s; };
 
   /* ---------- header and footer ---------- */
   function header() {
     const h = $('#hd'); if (!h) return;
-    h.className = 'nav8' + (PAGE === 'contact' ? ' on-red-page' : '');
+    h.className = 'nav8';   /* D221: one header on every page; Contact no longer gets the red one */
     h.innerHTML = `<a class="brand pressable" href="${U.home}#top">Kamil Siddiqui</a>
       <nav class="links" aria-label="Pages"><a class="u" href="${U.home}#top">Home</a><a class="u" href="${U.home}#work">Projects</a><a class="u" href="${U.about}">About</a><a class="u" href="${U.contact}">Contact</a></nav>
       <p class="clock xs dim">Karachi <span class="khi-clock">--:--:--</span> &nbsp;24.86° N, 67.00° E</p><span class="hp"></span>`;
     const cur = { home: 0, about: 2, contact: 3 }[PAGE];
     if (cur != null) h.querySelectorAll('.links a')[cur].setAttribute('aria-current', 'page');
+    const tg = document.createElement('button'); tg.className = 'theme-tg'; tg.type = 'button';
+    const setLabel = () => { const L = document.documentElement.getAttribute('data-theme') === 'light'; tg.setAttribute('aria-label', L ? 'Switch to dark mode' : 'Switch to light mode'); tg.setAttribute('aria-pressed', String(L)); };
+    tg.innerHTML = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+    setLabel();
+    tg.addEventListener('click', () => { const n = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} setLabel(); window.dispatchEvent(new Event('themechange')); });
+    h.insertBefore(tg, h.querySelector('.hp'));
     h.querySelector('.hp').append(pill('LinkedIn', LI, 'ext'));
   }
   function footer() {
@@ -80,12 +87,29 @@
 
   /* ---------- images: real file when ready, captioned placeholder otherwise (no request) ---------- */
   const hidden = (im) => !im.ready && im.hideUntilReady;
+  /* D220: vector figures (charts, drawings) are inlined, not loaded through an img tag, so their text uses the site fonts, they stay sharp
+     at any zoom and the theme picks the light or dark copy. ids are made unique per copy. im.vec = file name stem; im.vecBase = folder. */
+  let VID = 0;
+  function vecInto(box, base, name, label) {
+    const nm = REDUCE ? name.replace(/-anim$/, '') : name; box.classList.add('vec-fig'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', label || '');
+    ['light', 'dark'].forEach((th) => fetch(base + nm + '-' + th + '.svg').then((r) => (r.ok ? r.text() : '')).then((t) => {
+      if (!t) return; const k = 'v' + (++VID) + '-';
+      t = t.replace(/\bid="([^"]+)"/g, 'id="' + k + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + k + '$1)').replace(/href="#([^"]+)"/g, 'href="#' + k + '$1"');
+      const d = el('div', 'vec-' + th); d.setAttribute('aria-hidden', 'true'); d.innerHTML = t; const g = d.querySelector('svg'); if (g) { g.removeAttribute('width'); g.removeAttribute('height'); }
+      if (th === 'light') box.prepend(d); else box.append(d); }));
+  }
   function imgSlot(p, im, cls = 'img crop') {
     const box = el('div', cls);
+    if (im && im.ready && im.vec) { vecInto(box, im.vecBase || B + 'images/' + (im.dir || p.slug) + '/', im.vec, im.caption); if (im.tag) box.dataset.tag = im.tag; return box; }
     if (im && im.ready) {
       if (im.video) { const v = el('video'); v.src = B + 'images/' + p.slug + '/' + im.file; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !REDUCE; v.setAttribute('aria-label', im.caption); box.append(v); }
-      else { const i = el('img'); i.src = B + 'images/' + p.slug + '/' + im.file; i.alt = im.caption; i.loading = 'lazy'; i.decoding = 'async'; box.append(i); }
-    } else box.append(el('div', 'ph6 xs dim', 'Image to come'));
+      else { const i = el('img'); i.src = B + 'images/' + p.slug + '/' + im.file.replace(/\.jpg$/i, '.webp');   /* D188: webp with a transparent margin */ i.alt = im.caption; if (im.hd) i.dataset.hd = B + 'images/' + p.slug + '/' + im.hd;   /* D228: larger copy for the enlarged view */ i.loading = 'lazy'; i.decoding = 'async'; box.append(i); }
+    } else {   /* D226: placeholder in the NDA / Contract cover style (was a plain grey box with "Image to come") */
+      const c = el('div', 'tcover ph7');
+      c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></svg>';
+      c.append(el('b', '', 'Render'), el('p', '', 'Render to come'));
+      box.classList.add('is-ph'); box.append(c);
+    }
     return box;
   }
   /* workflow diagram v2 (D146): the vault (hub) in the centre; every node and labelled connection comes from SITE data.
@@ -137,6 +161,8 @@
     /* tools built */
     ['For engineering work', 'For everyday life'].forEach((ttl) => { const s = byTitle(ttl); const x = sec(ttl); const g = el('div', 'ai-cards' + (s.items.length > 2 ? ' c4' : '')); s.items.forEach((it) => g.append(card(it.term, it.text))); x.append(g); });
     const more = byTitle('And 12 more'); const ml = el('p', 'more-line rise'); ml.append(el('b', '', more.title), ' ' + more.text); main.append(ml);
+    /* D218: link to the tools page (no tool images or tool page text here, per Kamil) */
+    if (S.AI_TOOLS) { const tl = el('div', 'ph-link rise'); tl.append(pill('See three of the tools in detail', U.proj(S.AI_TOOLS.slug), 'int', 'red')); main.append(tl); }
     /* the vault: what it is */
     const w = sec('The vault', 'ai-vault');
     const q = el('p', 'ai-quote'); V.intro.quotes.forEach((x, i) => { if (i) q.append(el('span', 'or', 'and')); q.append(el('span', '', '“' + x + '”')); }); w.append(q);
@@ -163,6 +189,7 @@
     const O = V.overnight; const on = sec('The overnight build program'); const og = el('div', 'ai-split');
     const of = el('dl', 'ai-figs small'); [['20', 'builds from July to November 2026'], ['4', 'versions of the build prompt'], ['48', 'checks in 9 groups, each tied to a vault rule']].forEach(([a, b]) => { const d = el('div'); d.append(el('dt', '', a), el('dd', '', b)); of.append(d); });
     og.append(pts([O.what, O.wake, O.count, O.register, '2 builds maintain the system itself: ' + O.guard + ', and ' + O.checker]), of); on.append(og);
+    if (S.AI_TOOLS) { const ol = el('div', 'ph-link'); ol.append(pill(S.AI_TOOLS.title, U.proj(S.AI_TOOLS.slug), 'int')); on.append(ol); }   /* D220 */
     /* how it was built */
     const B = V.built; const bu = sec('How it was built'); const tl = el('div', 'ai-built');
     const r1 = el('div', 'ai-step'); r1.append(el('b', '', B.restructure)); const u1 = pts(B.steps.map((x) => x.charAt(0).toUpperCase() + x.slice(1))); r1.append(u1);
@@ -209,6 +236,11 @@
       const X = $('#panel'); X.innerHTML = '';
       X.append(el('p', 'xs dim', p.tag + ' / ' + p.year));
       if (p.textOnly) { const w = el('div', 'img crop cover7'); w.style.marginTop = 'var(--s4)'; w.style.aspectRatio = '4 / 3'; w.append(textCover(p)); X.append(w); }
+      else if (p.workflow && window.VaultArt) {   /* D227: the vault chart, not a render placeholder; drawn at its own width and scaled to the card */
+        const w = el('div', 'img pv-vault'), inner = el('div', 'pv-vault-in'); inner.innerHTML = window.VaultArt.main(); w.append(inner); X.append(w);
+        const fitArt = () => { if (!inner.isConnected) return; inner.style.transform = ''; const k = Math.min(1, w.clientWidth / inner.offsetWidth); inner.style.transform = 'scale(' + k + ')'; w.style.height = Math.ceil(inner.offsetHeight * k) + 'px'; window.ArtLinks && window.ArtLinks.build(); };   /* D229: transform, not zoom, so the moving connectors (art-links.js) line up */
+        requestAnimationFrame(fitArt); addEventListener('resize', fitArt); document.fonts && document.fonts.ready.then(fitArt);
+      }
       else X.append(imgSlot(p, (p.images || [])[0]));
       X.append(el('p', 'res', p.headline));
       X.append(P('p', '', p.problem || p.brief || (p.sections && p.sections[0] && p.sections[0].text) || ''), pill('View project', U.proj(p.slug), 'int', 'red'));
@@ -269,6 +301,15 @@
     const gl = el('dl', 'gl7 rise');
     [['Year', p.year], ['Type', p.tag], ['Tools', p.tools.join(', ')], ['Client', p.client]].forEach(([k, v]) => { const d = el('div'); d.append(el('dt', 'xs dim', k), el('dd', '', v)); gl.append(d); });
     main.append(gl);
+    /* D228: figures placed in the text. An image with at = n shows under process step n (0-based) and leaves the Figures grid;
+       the cover (first image) never moves. Kamil: "make sure that the images are going in the text where it makes sense for them". */
+    const inl = (box, k) => {
+      const ims = (p.images || []).slice(1).filter((im) => im.at === k && !hidden(im));
+      if (!ims.length || p.textOnly || p.nda) return;
+      const g = el('div', 'infig' + (ims.length > 1 ? ' two' : ''));
+      ims.forEach((im) => { const f = el('figure', im.wide ? 'wide' : im.solo ? 'solo' : '');   /* D238: im.solo = one figure alone, centred, half width */ const sl = imgSlot(p, im); if (im.ratio) sl.style.aspectRatio = im.ratio; f.append(sl, el('figcaption', 'xs dim', im.caption)); g.append(f); });   /* D232: im.wide spans both columns; D237: im.ratio overrides the frame shape (2 x 2 results figure) */
+      box.append(g);
+    };
     const sec = (title, cls = '') => { const s = el('section', 'sec7 rise ' + cls); s.append(el('h2', '', title)); main.append(s); return s; };
 
     if (p.kind === 'case') {
@@ -284,14 +325,14 @@
         t.append(tb); w.append(t); s.append(w);
       }
       const s = sec('Process'); const ol = el('ol');
-      p.process.forEach((st) => {
+      p.process.forEach((st, k) => {
         const li = el('li'); const box = el('div'); box.append(P('p', '', st.text));
         if (st.paired) {
           const a = el('a', 'paired'); a.href = U.proj(st.paired.link);
           const im = (p.images || []).find((x) => x.file === st.paired.file) || { file: st.paired.file, caption: st.paired.caption, ready: false };
           const fig = el('figure'); fig.append(imgSlot(p, { ...im, caption: st.paired.caption }), el('figcaption', 'xs dim', st.paired.caption)); a.append(fig); box.append(a);
         }
-        li.append(box); ol.append(li);
+        inl(box, k); li.append(box); ol.append(li);
       });
       s.append(ol);
       sec('Result').append(P('p', '', p.result));
@@ -309,13 +350,13 @@
     } else {
       sec('Brief').append(P('p', '', p.brief));
       if (p.constraints) sec('Constraints').append(P('p', '', p.constraints));
-      const steps = p.process.length ? p.process : p.did; const s = sec(p.process.length ? 'Process' : 'What I did'); const ul = el('ul'); steps.forEach((x) => ul.append(P('li', '', x))); s.append(ul);
+      const steps = p.process.length ? p.process : p.did; const s = sec(p.process.length ? 'Process' : 'What I did'); const ul = el('ul'); steps.forEach((x, k) => { const li = P('li', '', x); if (p.process.length) inl(li, k); ul.append(li); }); s.append(ul);
       sec('Result').append(P('p', '', p.result));
     }
     /* figures (never for NDA or text-only) */
     if (!p.textOnly && !p.nda) {
       const figs = el('div', 'figs');
-      (p.images || []).slice(p.workflow ? 0 : 1).filter((im) => !hidden(im) && !(p.slug === 'solar-pv-cooling' && im.file === '02.jpg')).forEach((im) => {
+      (p.images || []).slice(p.workflow ? 0 : 1).filter((im) => !hidden(im) && im.at === undefined && !(p.slug === 'solar-pv-cooling' && im.file === '02.jpg')).forEach((im) => {
         const f = el('figure', 'rise'); f.append(imgSlot(p, im), el('figcaption', 'xs dim', im.caption)); figs.append(f);
       });
       if (figs.children.length) { const h = sec('Figures'); h.append(figs); }
@@ -329,9 +370,13 @@
       s.append(list);
     }
     /* previous and next */
+    prevNext(idx, main);
+  }
+  /* previous and next in the project order (D221: shared by project pages and the overnight builds page) */
+  function prevNext(idx, main) {
     const pn = el('nav', 'pn7'); pn.setAttribute('aria-label', 'More projects');
     const prev = S.PROJECTS[(idx - 1 + S.PROJECTS.length) % S.PROJECTS.length], next = S.PROJECTS[(idx + 1) % S.PROJECTS.length];
-    const a1 = el('a', 'prev'); a1.href = U.proj(prev.slug); a1.append(el('span', 'xs dim', 'Previous project'), el('span', 't', prev.title), pillSpan('Previous', 'back'));
+    const a1 = el('a', 'prev'); a1.href = U.proj(prev.slug); a1.append(el('span', 'xs dim', 'Previous project'), el('span', 't', prev.title), pillSpan('Previous', '', 'back'));
     const a2 = el('a', 'next'); a2.href = U.proj(next.slug); a2.append(el('span', 'xs dim', 'Next project'), el('span', 't', next.title), pillSpan('Next project', 'red'));
     pn.append(a1, a2); main.append(cut('More'), pn);
   }
@@ -401,7 +446,81 @@
     });
   }
 
+
+  /* =================== OVERNIGHT BUILDER (D218 tools page; D220: it is the overnight build program's page, with its own
+     description first, then three of its builds). Layout pieces as on the AI page. =================== */
+  function tools() {
+    const T = S.AI_TOOLS, O = S.VAULT && S.VAULT.overnight, main = $('#page'); if (!T) return;
+    const idx = S.PROJECTS.findIndex((x) => x.slug === T.slug), p = S.PROJECTS[idx];
+    const hero = el('section', 'ph7 rise');   /* D221: same head as every project page */
+    hero.append(pill('All projects', U.home + '#work', 'back'));
+    const cr = el('div', 'h6-crumb'); cr.style.marginTop = '0'; cr.append(dot(S.GROUPS[p.group]), el('span', 'xs dim', p.tag)); hero.append(cr);
+    hero.append(el('h1', '', T.title), el('p', 'res', T.headline)); main.append(hero);
+    const rl = el('div', 'ph-link rise'); rl.append(pill('Part of AI and Automation', U.proj('ai-and-automation'), 'int')); main.append(rl);
+    const pts = (arr) => { const u = el('ul', 'ai-pts'); arr.forEach((x) => u.append(el('li', '', x))); return u; };
+    const callout = (label, text) => { const c = el('div', 'ai-problem'); c.append(el('b', '', label), el('p', '', text)); return c; };
+    if (O) {   /* the program: the approved overnight sentences and figures from the AI page */
+      const on = el('section', 'sec7 ai-sec rise ob-about'); on.append(el('h2', '', 'How it works'));
+      const og = el('div', 'ai-split');
+      const of = el('dl', 'ai-figs small'); [['20', 'builds from July to November 2026'], ['4', 'versions of the build prompt'], ['48', 'checks in 9 groups, each tied to a vault rule']].forEach(([a, b]) => { const d = el('div'); d.append(el('dt', '', a), el('dd', '', b)); of.append(d); });
+      og.append(pts([O.wake, O.count, O.register, O.prompt, '2 builds maintain the system itself: ' + O.guard + ', and ' + O.checker]), of); on.append(og); main.append(on);
+    }
+    const ib = el('section', 'sec7 ai-sec rise ai-intro'); ib.append(el('h2', '', T.toolsTitle), el('p', 'ai-lead', T.toolsLead), el('p', 'ai-rest', T.intro)); main.append(ib);
+    T.tools.forEach((t, k) => {
+      const s = el('section', 'sec7 ai-sec rise tool-sec'); s.append(el('h2', '', 'Tool ' + String(k + 1).padStart(2, '0')), el('h3', 'tool-name', t.name));
+      const sp = el('div', 'ai-split'); sp.append(pts(t.points), callout('What it does', t.what)); s.append(sp);
+      if (t.read) { s.append(el('p', 'ai-sub', t.readTitle)); const r = el('div', 'ai-rules tool-rules n' + t.read.length);
+        t.read.forEach(([h, x]) => { const c = el('div', 'ai-rule'); c.append(el('b', '', h), el('span', '', x)); r.append(c); }); s.append(r); }
+      const f = el('figure', 'tool-fig'); const box = el('div', 'tool-art');
+      ['light', 'dark'].forEach((th) => fetch(B + 'images/ai-tools/' + t.id + '-' + th + '.svg').then((r) => r.text()).then((svg) => {
+        const w = el('div', 'th-' + th); w.innerHTML = svg; const g = w.querySelector('svg'); if (g) { g.setAttribute('role', 'img'); g.setAttribute('aria-label', t.caption); g.removeAttribute('width'); g.removeAttribute('height'); }
+        if (th === 'light') box.prepend(w); else box.append(w); }));
+      f.append(box, el('figcaption', 'xs dim', t.caption)); s.append(f);
+      if (t.note) { const n = callout(t.note[0], t.note[1]); n.classList.add('tool-note'); s.append(n); }
+      main.append(s);
+    });
+    prevNext(idx, main);   /* D221: in the project sequence like every project page */
+  }
+
+  /* D226: click (or Enter) on a project figure opens it large, so details can be read (Kamil 2026-12-14). Photos and renders
+     use the larger copy when the data has one (im.hd); charts and drawings are vectors and stay sharp at any size.
+     Esc, the close button or a click outside closes it; the arrow keys step through the page's figures. */
+  function lightbox() {
+    const SEL = '.figs .img:not(.is-ph), .infig .img:not(.is-ph), .cover7 > .img:not(.is-ph), .tool-art';
+    const boxes = () => [...document.querySelectorAll(SEL)].filter((b) => !b.querySelector('video'));   /* vector copies load async, so no content test here */
+    const capOf = (b) => { if (b.dataset.cap != null) return b.dataset.cap; const f = b.closest('figure'); const c = f && f.querySelector('figcaption'); const i = b.querySelector('img'); return (b.dataset.cap = c ? c.textContent : i ? i.alt : (b.getAttribute('aria-label') || '')); };   /* D229: covers have no figcaption; was reading back its own 'Enlarge: ' label */
+    boxes().forEach((b) => { b.classList.add('zoomable'); b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-label', 'Enlarge: ' + capOf(b)); });
+    let dlg, stage, cap, cur = -1;
+    function build() {
+      dlg = el('dialog', 'lb'); dlg.setAttribute('aria-label', 'Enlarged figure');
+      const x = el('button', 'lb-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6"/></svg>';
+      stage = el('div', 'lb-stage'); cap = el('p', 'lb-cap');
+      dlg.append(x, stage, cap); document.body.append(dlg);
+      x.onclick = () => dlg.close();
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === stage) dlg.close(); });
+      dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+      dlg.addEventListener('close', () => { document.documentElement.classList.remove('lb-open'); stage.innerHTML = ''; const b = boxes()[cur]; if (b) b.focus({ preventScroll: true }); });
+    }
+    function show(i) {
+      const all = boxes(); if (!all.length) return; cur = (i + all.length) % all.length; const b = all[cur];
+      stage.innerHTML = ''; cap.textContent = capOf(b);
+      const im = b.querySelector('img');
+      if (im) { const n = el('img'); n.src = im.dataset.hd || im.currentSrc || im.src; n.alt = im.alt; stage.append(n); }
+      else {
+        const w = el('div', 'lb-vec ' + (b.classList.contains('tool-art') ? 'tool-art' : 'vec-fig'));
+        [...b.children].forEach((c) => w.append(c.cloneNode(true)));
+        const s = w.querySelector('svg'); const vb = s && s.viewBox && s.viewBox.baseVal;
+        if (vb && vb.width) w.style.setProperty('--ar', vb.width / vb.height);
+        stage.append(w);
+      }
+    }
+    function step(d) { show(cur + d); }
+    function open(b) { if (!dlg) build(); show(boxes().indexOf(b)); document.documentElement.classList.add('lb-open'); dlg.showModal(); }   /* D229: the page's own scrollbar is hidden while open (it sat over the close button) */
+    document.addEventListener('click', (e) => { const b = e.target.closest(SEL); if (b && b.classList.contains('zoomable') && !e.target.closest('a')) open(b); });
+    document.addEventListener('keydown', (e) => { const b = document.activeElement; if ((e.key === 'Enter' || e.key === ' ') && b && b.classList && b.classList.contains('zoomable')) { e.preventDefault(); open(b); } });
+  }
+
   header(); footer(); clocks();
-  ({ home, project, about, contact }[PAGE] || (() => {}))();
-  splitLetters(); reveal();
+  ({ home, project, about, contact, tools }[PAGE] || (() => {}))();
+  splitLetters(); reveal(); lightbox();
 })();
