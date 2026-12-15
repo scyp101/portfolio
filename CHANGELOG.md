@@ -2,6 +2,11 @@
 
 All notable changes to this site. Versions follow semantic versioning: major for a redesign or a change of structure, minor for new pages, projects or sections, patch for fixes and wording.
 
+## 1.3.1 (2026-12-15)
+
+### Fixed
+- Contact form messages now arrive by email. The form uses FormSubmit instead of Formspree, whose spam filter held every message.
+
 ## 1.3.0 (2026-12-15)
 
 ### Added

@@ -442,7 +442,10 @@
       e.preventDefault(); let ok = true;
       form.querySelectorAll('.fld').forEach((f) => { const i = f.querySelector('input, select, textarea'); const bad = !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); f.classList.toggle('bad', bad); if (bad && ok) { i.focus(); ok = false; } });
       if (!ok) return; show('st-sending');
-      try { const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); if (r.ok) { form.reset(); show('st-ok'); } else throw new Error(r.status); } catch { show('st-err'); }
+      /* D241: FormSubmit (was Formspree, whose filter held every message as spam). Sent as a plain form body; FormSubmit answers JSON with
+         success "true"/"false". Before the address is confirmed it still keeps the message and sends it after confirmation. */
+      try { const r = await fetch(form.action, { method: 'POST', body: (() => { const fd = new FormData(form), who = (fd.get('name') || '').trim(), tp = (fd.get('topic') || '').trim(); fd.set('_subject', 'Portfolio: ' + (tp || 'new message') + (who ? ' (from ' + who + ')' : '')); return new URLSearchParams(fd); })(), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') { form.reset(); show('st-ok'); } else if (r.ok && /activat|confirm/i.test(j.message || '')) { form.reset(); show('st-ok'); } else throw new Error(r.status); } catch { show('st-err'); }
     });
   }
 
